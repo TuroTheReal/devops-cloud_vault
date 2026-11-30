@@ -88,7 +88,7 @@ status: active
 
 ## ☸️ Kubernetes — concept référencé dans guide
 
-> Référencé dans [[claude-guide]] comme exemple.
+> Concepts core pour le projet k8s.
 
 - [ ] [[concepts/kubernetes/k8s-controllers]] — Deployments, StatefulSets, DaemonSets
 - [ ] [[concepts/kubernetes/gitops-principles]] : GitOps = pratique (4 principes OpenGitOps), Argo CD / Flux = outils, pull vs push, drift et selfHeal
@@ -116,7 +116,7 @@ status: active
 
 ## 🗺️ MOCs futurs à créer
 
-> Référencés dans [[MOC-Docker-Production]] et [[claude-guide]].
+> Référencés dans [[MOC-Docker-Production]].
 
 - [ ] [[MOCs/MOC-Kubernetes-Fundamentals]] — Pods, Services, Ingress, StatefulSets
 - [ ] [[MOCs/MOC-CICD-Pipeline]] — GitHub Actions, GitOps avec ArgoCD
