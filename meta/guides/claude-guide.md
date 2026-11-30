@@ -163,7 +163,37 @@ Template in Obsidian:
 
 ---
 
+### Game Day (each milestone)
+
+```
+Claude breaks one of my projects without telling me what.
+I detect, diagnose and fix alone (1h timebox, 1 hint max).
+```
+Why: train the debug workflow myself BEFORE delegating it to AI.
+Full rules + failure ideas: [[../workflows/project-workflow]] Phase 6.
+
+---
+
+### Role split: I write, Claude reviews
+
+Core infra (my job) = I write, Claude reviews and challenges.
+Periphery (boilerplate, front, throwaway scripts) = Claude generates.
+Details: [[../workflows/project-workflow]] "Role split".
+
+---
+
 ## 🎓 PHASE 2: Optimized Workflow (Weeks 5-12)
+
+### Prompt triggers
+
+| Start of message | Mode |
+|------------------|------|
+| `apprendre : X` | Full mode: fundamentals + official docs summary → I explain back → exercise |
+| (nothing) | Direct answer, no exercise |
+| `review : ` + my code | Review only, no rewrite, why + doc link per point |
+
+One framing sentence beats 3 back-and-forths: **goal + constraint + level**.
+End of each learning session: "résume en note pour le vault" → concept note.
 
 ### Anti-Dependency Prompt Template
 
@@ -483,7 +513,7 @@ IF SUCCESS → ✅ Architecture validated
 - [ ] Successful simulated interview
 - [ ] Architecture challenge validated
 - [ ] Can explain all their code
-- [ ] Autonomous debugger (90%)
+- [ ] Autonomous debugger (last 3 Game Days fixed without hint)
 - [ ] Incident resolution
 - [ ] Structured tech watch
 - [ ] Learns without tutorial

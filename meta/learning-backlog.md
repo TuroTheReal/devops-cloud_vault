@@ -91,6 +91,7 @@ status: active
 > Référencé dans [[claude-guide]] comme exemple.
 
 - [ ] [[concepts/kubernetes/k8s-controllers]] — Deployments, StatefulSets, DaemonSets
+- [ ] [[concepts/kubernetes/gitops-principles]] : GitOps = pratique (4 principes OpenGitOps), Argo CD / Flux = outils, pull vs push, drift et selfHeal
 
 **Lié à**: futur [[MOC-Kubernetes-Fundamentals]]
 
