@@ -364,9 +364,10 @@ cat concepts/docker/docker-why-containers.md
 
 ## Learning Philosophy
 
-### Targeting 70-30 Rule
-- **70% Hands-On**: Building, breaking, fixing
-- **30% Assisted**: Claude, docs, tutorials
+### I Write, Claude Reviews
+- **Core infra** (K8s, IaC, networking, CI/CD, observability): written by me, Claude reviews and explains
+- **Game Days**: Claude breaks a lab project, I diagnose and fix alone
+- Rules: `meta/guides/claude-guide.md`
 
 ### Active Learning Cycle
 ```
@@ -396,7 +397,7 @@ Every document includes:
 
 Track your progress in each document:
 - **Time Invested**: Total hours spent
-- **Claude Ratio**: Assisted vs independent time
+- **Mastery Check**: explain, example and debug from memory, no Claude
 - **Projects Built**: Practical applications
 - **Errors Fixed**: Troubleshooting experience
 

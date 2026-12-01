@@ -19,7 +19,7 @@ If I can't explain or debug something I shipped, it's not mastered, whoever wrot
 | Periphery (boilerplate, front, throwaway scripts) | Claude | Generate, I read every line |
 
 Test: **"Will I have to defend, debug or rebuild this for a client or in an interview?"** Yes → I write it.
-Details: [[../workflows/project-workflow]] "Role split".
+Details: [[project-workflow]], section "Role split".
 
 ---
 
@@ -56,7 +56,7 @@ Missing one → not mastered yet, go back to docs + practice. Retest a few days 
 Claude breaks one of my projects without telling me what. I detect, diagnose and fix alone (1h timebox, 1 hint max).
 
 Why: train the debug workflow myself BEFORE delegating it to AI, and really understand my own projects.
-Full rules + failure ideas: [[../workflows/project-workflow]] Phase 6.
+Full rules, safety limits and failure ideas: [[project-workflow]], Phase 6.
 
 ---
 
@@ -74,6 +74,7 @@ Signal to do one: I reach for Claude before opening the docs.
 |------|--------|-----------|
 | Mock interview | 60 min, no notes: architecture, troubleshooting, concepts | Clear answers, logical debug process |
 | Project explain | Redraw + explain one of my projects from memory | All components 🟢 (see Closure audit) |
+| Architecture design | 2-4h, no Claude: diagram, ADR, cost estimate, security and failure modes | Defensible choices, alternatives named |
 | Game Days | Last 3 | Fixed without hint |
 
 ---

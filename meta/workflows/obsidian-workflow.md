@@ -112,7 +112,8 @@ Obsidian transforms your vault into **Personal Knowledge Management (PKM)** with
 
 ```
 1. Finalize Stats
-   ├─ Total time: Xh (X% assisted / X% autonomous)
+   ├─ Total time: Xh
+   ├─ Mastery check passed ([[claude-guide]] section 3)
    ├─ Status: ✅ Mastered
    └─ Used in: [[project-1]], [[project-2]]
 

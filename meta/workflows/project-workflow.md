@@ -127,7 +127,7 @@ Don't generate code, let's validate the approach first."
 
 ---
 
-## 📋 PHASE 3: Implementation (Claude Code, 1-3h)
+## 📋 PHASE 3: Implementation (me, Claude Code reviews, 1-3h)
 
 ### 1. Create architecture.md (Obsidian)
 ```markdown
@@ -164,36 +164,16 @@ and for each one the why + the doc link. I'll fix it myself."
 ```
 Periphery only (boilerplate, scripts): Claude Code can generate, I read every line before commit.
 
-### 3. Review generated files
+### 3. Validate and apply the review
 ```bash
-# Review each file
-cat network.tf
-
-# Test syntax
 terraform init
 terraform validate
 terraform plan
 
-# Corrections if needed with Claude Code
-claude "Add second NAT Gateway for HA"
+# Je corrige moi-même chaque point de la review, puis je relance plan
 ```
 
-### 4. Review with Claude.ai
-```markdown
-"Review this Terraform:
-
-[Paste main files]
-
-Checklist:
-- Security (SG, encryption, secrets)
-- Terraform best practices
-- Optimized costs
-- Naming conventions
-
-Point out good AND bad."
-```
-
-### 5. Commit
+### 4. Commit
 ```bash
 git add infra/
 git commit -m "feat(infra): Add Terraform AWS infra
@@ -284,7 +264,7 @@ Re-upload to Project:
 ```
 0-30 min: debug alone (same loop as a Game Day)
    symptoms → logs/events/describe → hypothesis → test → repeat
-1. Create troubleshooting/[date]-[issue].md (template)
+1. Create troubleshooting/<technology>/<error-type>.md ([[troubleshooting-template]])
 2. Ask Claude WITH my hypotheses and what I already ruled out
    (not "it doesn't work, fix it")
 3. Apply the solution myself, understand the why
@@ -299,14 +279,19 @@ Re-upload to Project:
 
 ### Rules
 ```
+0. Scope: lab or my own non-client environment only.
+   Never a client environment, never Suiton prod.
 1. Claude prepares 1 failure WITHOUT telling me what it is
 2. Delivery: a commit on a branch I merge without reading
    (with Argo CD: the failure syncs like a real bad deploy)
-   or a script I run blind
+   or a script I run blind.
+   Neutral commit message, or git log gives it away.
+   My Game Day request = approval for that commit only.
 3. Timebox: 1h. Allowed: docs, my vault notes, kubectl/logs/metrics.
    Forbidden: asking Claude what's broken
 4. Over timebox → ask for ONE hint, not the answer
-5. After: Claude reveals the failure, we compare with my diagnosis
+5. After: Claude reveals the failure, we compare with my diagnosis,
+   then git revert (or rerun the script's undo) to restore the lab
 ```
 
 ### Failure ideas by milestone
@@ -318,14 +303,10 @@ Re-upload to Project:
 | GitOps | out-of-sync app, manual drift with selfHeal off |
 | Observability | broken scrape target, silent alert |
 
-### Log (troubleshooting/[date]-gameday-[project].md)
-```markdown
-## Game Day - [project] - [milestone]
-Time to detect: __ min | Time to fix: __ min | Hints used: __
-Diagnosis path: [what I checked, in order]
-Root cause: [revealed by Claude]
-What I missed / would check first next time:
-```
+### Log
+One row in the "Mastery Audit" section of the project report ([[project-template]]).
+If the root cause is a reusable fix, it also becomes a troubleshooting guide:
+`troubleshooting/<technology>/<error-type>.md`.
 
 ---
 
@@ -402,7 +383,7 @@ Hours: ~80h
 - [ ] Commit with clear message
 
 ### Game Days
-- [ ] One Game Day per milestone, logged in troubleshooting/
+- [ ] One Game Day per milestone, logged in the project report (Mastery Audit)
 - [ ] Final Game Day + mastery audit (🟢/🟠/🔴) before closure
 
 ### Documentation (simplified templates = 65% time saved)
@@ -427,4 +408,4 @@ Hours: ~80h
 - **After**: 1h30 (simplified templates)
 - **Gain**: 80% time saved ✅
 
-**See**: [[../guides/templates-usage-guide]] for quick reference
+**See**: [[templates-usage-guide]] for quick reference

@@ -95,21 +95,21 @@ status: completed
 
 ---
 
-## 📊 Time Breakdown
+## 📊 Mastery Audit
 
-| Phase | Assisted | Autonomous | Total |
-|-------|----------|------------|-------|
-| Learning | Xh | Xh | Xh |
-| Implementation | Xh | Xh | Xh |
-| Debugging | Xh | Xh | Xh |
-| Documentation | Xh | Xh | Xh |
-| **TOTAL** | **Xh (X%)** | **Xh (X%)** | **Xh** |
+<!-- Fill during the project (Game Days) and at closure. Rules: [[project-workflow]] Phase 6-7 -->
 
-**Ratio**: X% ✅/⚠️ (target <30%)
+### Game Days
 
-**Tech distribution**:
-- [Tech 1]: Xh
-- [Tech 2]: Xh
+| Date | Milestone | Detect | Fix | Hints | Root cause | Missed / check first next time |
+|------|-----------|--------|-----|-------|------------|--------------------------------|
+| YYYY-MM-DD | [Milestone] | Xmin | Xmin | 0 | [Revealed by Claude] | [Lesson] |
+
+### Components (from memory, no repo open)
+
+| Component | Level | Rework |
+|-----------|-------|--------|
+| [Component 1] | 🟢 mastered / 🟠 know what, not why / 🔴 don't know | [Only if 🟠/🔴] |
 
 ---
 

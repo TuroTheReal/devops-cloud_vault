@@ -6,7 +6,7 @@ tags:
   - todo
   - planned
 created: 2026-05-04
-updated: 2026-05-04
+updated: 2026-12-01
 status: active
 ---
 
@@ -86,7 +86,7 @@ status: active
 
 ---
 
-## ☸️ Kubernetes — concept référencé dans guide
+## ☸️ Kubernetes : 2 concepts à écrire
 
 > Concepts core pour le projet k8s.
 
@@ -132,12 +132,12 @@ status: active
 | Concepts Docker                       | 1        |
 | Concepts Linux                        | 1        |
 | Concepts Git/CI-CD                    | 1        |
-| Concepts Kubernetes                   | 1        |
+| Concepts Kubernetes                   | 2        |
 | Concepts Tools                        | 1        |
 | Cheatsheets (extractions projets)     | 3        |
 | Troubleshooting (extractions projets) | 1        |
 | MOCs futurs                           | 2        |
-| **Total**                             | **23**   |
+| **Total**                             | **24**   |
 
 ---
 

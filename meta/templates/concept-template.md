@@ -144,7 +144,8 @@ Test your understanding without looking back:
 ## 📊 Stats
 
 ```yaml
-Total time: Xh (X% assisted / X% autonomous)
+Total time: Xh
+Mastery check: YYYY-MM-DD passed / not yet  # claude-guide section 3, without notes or Claude
 Used in: [[project-1]], [[project-2]]
 ```
 
