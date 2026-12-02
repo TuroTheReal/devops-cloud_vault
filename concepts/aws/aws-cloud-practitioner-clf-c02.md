@@ -8,6 +8,7 @@ tags:
   - status/learning
 created: 2026-03-13
 difficulty: 2
+time-to-learn: 30h
 source: https://www.udemy.com/course/aws-certified-cloud-practitioner-new/
 ---
 

@@ -454,7 +454,7 @@ docker service ps glasck_front-website --filter "desired-state=running"
   - `config/traefik/traefik.yml` - Reverse proxy config
 
 ### Related Projects
-- [[2024-XX-transcendence-monitoring]] - Monitoring stack (ELK, Prometheus, Grafana)
+- [[2024-07-transcendence-monitoring]] - Monitoring stack (ELK, Prometheus, Grafana)
 - Future: Multi-node cluster deployment
 - Future: CI/CD integration
 

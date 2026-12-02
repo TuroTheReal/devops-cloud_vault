@@ -3,7 +3,7 @@ tags:
   - concept
   - aws
   - cloud
-  - status/learning
+  - status/learned
 created: 2025-01-21
 difficulty: 3
 time-to-learn: 20h

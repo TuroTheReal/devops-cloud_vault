@@ -130,6 +130,7 @@ Makes markdown table editing easier
 ```yaml
 tags: [status/discovering]   # Initial discovery
 tags: [status/learning]      # Learning in progress
+tags: [status/learned]       # Studied: I can work with it (not mastered)
 tags: [status/practiced]     # Applied in project
 tags: [status/mastered]      # Mastered
 tags: [status/review]        # Needs review

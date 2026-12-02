@@ -285,7 +285,7 @@ Test your understanding without looking back:
 
 ```yaml
 Total time: 6h30 (60% assisted / 40% autonomous)
-Used in: [[2025-12-glasck-deployment]], [[2024-XX-transcendence-monitoring]]
+Used in: [[2025-12-glasck-deployment]], [[2024-07-transcendence-monitoring]]
 ```
 
 ---

@@ -67,8 +67,8 @@ This folder only contains:
 projects/
 ├── 2024-11-ft-ping-traceroute/
 │   └── 2024-11-ft-ping-traceroute.md
-├── 2024-XX-transcendence-monitoring/
-│   └── 2024-XX-transcendence-monitoring.md
+├── 2024-07-transcendence-monitoring/
+│   └── 2024-07-transcendence-monitoring.md
 ├── 2025-01-aws-terraform-ansible/
 │   └── 2025-01-aws-terraform-ansible.md
 ├── 2025-12-glasck-deployment/
@@ -156,7 +156,7 @@ cp meta/templates/project.md projects/YYYY-MM-project-name/YYYY-MM-project-name.
 
 | Document | Description | Duration | Status |
 |----------|-------------|----------|--------|
-| [[2024-XX-transcendence-monitoring]] | ELK Stack, Prometheus, Grafana | ~25h | ✅ |
+| [[2024-07-transcendence-monitoring]] | ELK Stack, Prometheus, Grafana | ~25h | ✅ |
 
 ---
 

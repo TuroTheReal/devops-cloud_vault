@@ -204,7 +204,7 @@ groups:
 
 ```yaml
 Total time: 6h (60% assisted / 40% autonomous)
-Used in: [[2024-XX-transcendence-monitoring]], [[2025-12-glasck-deployment]]
+Used in: [[2024-07-transcendence-monitoring]], [[2025-12-glasck-deployment]]
 ```
 
 ---

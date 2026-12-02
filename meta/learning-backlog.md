@@ -107,7 +107,7 @@ status: active
 - [ ] [[troubleshooting/networking/icmp-not-working]] — Diagnostic ICMP bloqué
 - [ ] [[concepts/networking/raw-sockets-programming]] — Programmation raw sockets en C
 
-### From [[2024-XX-transcendence-monitoring]]
+### From [[2024-07-transcendence-monitoring]]
 
 - [ ] [[cheatsheets/monitoring/elk-commands]] — Queries ELK utiles
 - [ ] Prometheus API calls → add to [[promql-commands]] (queries already there)

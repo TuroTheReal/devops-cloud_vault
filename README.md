@@ -97,7 +97,7 @@ devops-cloud_vault/
 │
 ├── 🚀 projects/              # Real-world learning reports
 │   ├── 2024-11-ft-ping-traceroute/      # Network programming (C, ICMP)
-│   ├── 2024-XX-transcendence-monitoring/# Observability (ELK, Prometheus, Grafana)
+│   ├── 2024-07-transcendence-monitoring/# Observability (ELK, Prometheus, Grafana)
 │   ├── 2025-01-aws-terraform-ansible/   # IaC WordPress deployment on AWS
 │   ├── 2025-12-glasck-deployment/       # Docker Swarm production deployment
 │   ├── 2025-12-vps-hetzner-init-setup/  # VPS setup & hardening
