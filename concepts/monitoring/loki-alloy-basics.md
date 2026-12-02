@@ -6,7 +6,7 @@ tags:
   - alloy
   - grafana
   - logs
-  - status/learning
+  - status/learned
 created: 2026-01-19
 difficulty: 3
 time-to-learn: 8h
