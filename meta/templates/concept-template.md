@@ -8,6 +8,8 @@ difficulty: 2
 time-to-master: 4h
 ---
 
+<!-- time-to-master = the (Xh) shown for this concept in every MOC (keep them equal) -->
+
 # [Concept] - [Technology]
 
 **Prerequisites**: [[concept-1]], [[concept-2]]

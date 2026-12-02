@@ -26,6 +26,11 @@ status: active
 
 ## 📚 Learning Path
 
+<!-- Time rules:
+     - (Xh) = the concept's time-to-master: same value in every MOC that lists it
+     - Phase total = sum of its items; Total estimated time = sum of phases
+     - No "completed" status: a time means it was studied. Only mark future work: "(planned)" -->
+
 ### Phase 1: [Phase Name] (Xh total)
 
 **Goal**: [What you'll achieve in this phase - 1 sentence]
@@ -70,7 +75,19 @@ status: active
 
 ---
 
+## 🔧 Troubleshooting (Optional)
+
+**Start here (no clue yet)**: [[<TECH>-TROUBLESHOOTING]]
+
+---
+
 ## 📊 Progress Tracking
+
+| Phase | Time |
+|-------|------|
+| Phase 1: [Name] | Xh |
+| Phase 2: [Name] (planned) | ~Xh |
+| **TOTAL** | **Xh** |
 
 ```yaml
 Total estimated time: Xh
