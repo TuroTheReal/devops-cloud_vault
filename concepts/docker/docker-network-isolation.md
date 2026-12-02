@@ -8,9 +8,9 @@ tags:
   - zero-trust
   - status/learned
 created: 2025-12-23
-updated: 2025-12-23
+updated: 2026-12-02
 difficulty: 3
-time-to-master: 3h
+time-to-master: 6h
 ---
 
 # Docker Network Isolation - Zero-Trust Architecture

@@ -7,9 +7,9 @@ tags:
   - metrics
   - status/learned
 created: 2025-12-23
-updated: 2025-01-07
+updated: 2026-12-02
 difficulty: 3
-time-to-master: 6h
+time-to-master: 8h
 ---
 
 # Prometheus & Grafana - Metrics Monitoring

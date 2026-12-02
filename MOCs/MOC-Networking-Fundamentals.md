@@ -5,7 +5,7 @@ tags:
   - osi-model
   - icmp
 created: 2025-12-29
-updated: 2025-12-29
+updated: 2026-12-02
 status: active
 ---
 
@@ -40,16 +40,16 @@ Master network fundamentals from Layer 3 protocols (IP, ICMP) to cloud networkin
 
 ---
 
-### Phase 2: OSI Model & Layer 3 Protocols (3h total)
+### Phase 2: OSI Model & Layer 3 Protocols (18h total)
 
 **Goal**: Master Layer 3 networking with ICMP protocol (ping, traceroute)
 
-2. **[[networking-fundamentals#OSI Model]]** ⭐⭐ (1h)
+2. **[[networking-fundamentals#OSI Model]]** ⭐⭐ (3h)
    - **Why now**: After basic concepts, understand the OSI stack to know which layer you're troubleshooting
    - **You'll learn**: 7 layers of OSI, focus on L3 (Network), L4 (Transport), L7 (Application)
    - **Mental model**: Sending a package = Layer 7 (content) → L4 (delivery method) → L3 (routing) → L1 (truck)
 
-3. **Practice with ping/traceroute** ⭐⭐⭐ (10h)
+3. **Practice with ping/traceroute** ⭐⭐⭐ (15h)
    - **Why now**: Apply Layer 3 knowledge with real tools
    - **You'll learn**: ICMP Echo Request/Reply, TTL manipulation, network path discovery
    - **Hands-on**:
@@ -62,16 +62,16 @@ Master network fundamentals from Layer 3 protocols (IP, ICMP) to cloud networkin
 
 ---
 
-### Phase 3: Docker Networking (4h total)
+### Phase 3: Docker Networking (12h total)
 
 **Goal**: Understand container networking, bridge vs overlay networks
 
-4. **[[docker-network-isolation]]** ⭐⭐⭐ (2h)
+4. **[[docker-network-isolation]]** ⭐⭐⭐ (6h)
    - **Why now**: Containers need to communicate - understand Docker's networking stack
    - **You'll learn**: Bridge networks (single host), overlay networks (multi-host), network namespaces
    - **Connection to OSI**: Bridge = Layer 2, Overlay = Layer 3 (VXLAN encapsulation)
 
-5. **[[docker-swarm-overlay-networks]]** ⭐⭐⭐⭐ (2h)
+5. **[[docker-swarm-overlay-networks]]** ⭐⭐⭐⭐ (6h)
    - **Why now**: Production containers run on multiple hosts - need overlay networks
    - **You'll learn**: Service discovery, routing mesh, load balancing across nodes
    - **Real use**: Docker Swarm, Kubernetes pod networking uses similar concepts
@@ -102,10 +102,9 @@ Master network fundamentals from Layer 3 protocols (IP, ICMP) to cloud networkin
 ## 📊 Progress Tracking
 
 ```yaml
-Total estimated time: 17h
+Total estimated time: 40h
 Difficulty: ⭐⭐⭐⭐ (4/5)
 Prerequisites: Linux basics, command line comfort
-Current progress: Phase 1-2 completed (~13h), Phase 3 available
 ```
 
 **Completion checklist**:
