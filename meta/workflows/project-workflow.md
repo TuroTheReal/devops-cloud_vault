@@ -271,7 +271,7 @@ Re-upload to Project:
 
 ### If blocked >30 min
 ```
-1. Create troubleshooting/[date]-[issue].md
+1. Create troubleshooting/[tech]/[issue].md (start from [TECH]-TROUBLESHOOTING.md)
 2. Ask Claude (detailed context)
 3. Apply solution
 4. Update troubleshooting note
