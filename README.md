@@ -112,7 +112,8 @@ devops-cloud_vault/
 │   ├── MOC-Infrastructure-as-Code.md    # Terraform & Ansible
 │   └── MOC-Cloudflare-Edge.md           # Workers, DNS, Origin Rules, cutover
 │
-├── 🔧 troubleshooting/       # Debug guides (4 entries)
+├── 🔧 troubleshooting/       # Debug guides (6 entries, one UPPERCASE entry file per tech)
+│   ├── kubernetes/           # K8s entry file (start here)
 │   ├── docker/               # Docker issues & resolutions
 │   ├── monitoring/           # Observability debug notes
 │   └── cloudflare/           # Workers/DNS routing incident
@@ -352,6 +353,9 @@ cat concepts/docker/docker-why-containers.md
 
 ### 3. Debugging Issues
 ```bash
+# No clue yet: general flow, then the tech entry file
+→ troubleshooting/TROUBLESHOOTING.md → troubleshooting/docker/DOCKER-TROUBLESHOOTING.md
+
 # Search for error in troubleshooting
 → troubleshooting/docker/
 
@@ -422,13 +426,13 @@ This vault will support preparation for:
 
 ## Statistics
 
-- **Total Documents**: 79 active documents (excluding meta/templates)
+- **Total Documents**: 81 active documents (excluding meta/templates)
 - **Cheatsheets**: 14 files across 11 folders (ansible, aws, cloudflare, docker × 3, github, linux × 2, loki, prometheus, taskfile, terraform, traefik)
 - **Concepts**: 42 files across 14 folders (ansible, aws, ci-cd, cloud × 2, cloudflare × 5, deployment, docker × 11, git, linux, monitoring, networking × 2, terraform × 3, terramate, traefik)
 - **Projects**: 6 real-world learning reports (~340h documented)
 - **MOCs**: 7 learning paths (Docker, Linux Security, Networking, Cloud AWS, IaC, Monitoring, Cloudflare Edge)
-- **Troubleshooting**: 4 entries (docker × 2, monitoring × 1, cloudflare × 1)
-- **Last Updated**: 2026-07-21
+- **Troubleshooting**: 6 entries (kubernetes × 1, docker × 3, monitoring × 1, cloudflare × 1)
+- **Last Updated**: 2026-12-02
 
 ## Resources
 
@@ -480,4 +484,4 @@ Blog posts documenting the learning process and context behind this project:
 
 **License**: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) - Free to use and adapt with attribution
 **Version**: 2.3
-**Last Updated**: 2026-05-01
+**Last Updated**: 2026-12-02

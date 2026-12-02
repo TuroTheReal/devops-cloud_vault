@@ -7,8 +7,8 @@ tags:
 
 <p align="center">
   <img src="https://img.shields.io/badge/Status-Active-brightgreen.svg"/>
-  <img src="https://img.shields.io/badge/Updated-2025--01-blue.svg"/>
-  <img src="https://img.shields.io/badge/Documents-4-purple.svg"/>
+  <img src="https://img.shields.io/badge/Updated-2026--12-blue.svg"/>
+  <img src="https://img.shields.io/badge/Documents-6-purple.svg"/>
 </p>
 
 <p align="center">
@@ -19,13 +19,45 @@ tags:
 
 ## 📑 Table of Contents
 
+- [🧭 Start Here](#-start-here)
 - [📌 About](#-about)
 - [📁 Content Structure](#-content-structure)
-- [🚀 Quick Start](#-quick-start)
 - [📂 Categories](#-categories)
 - [📖 Usage Guide](#-usage-guide)
 - [✅ Best Practices](#-best-practices)
 - [🔗 Related Resources](#-related-resources)
+
+---
+
+## 🧭 Start Here
+
+**0. Note** time, exact symptom/error, who is affected. Log every action you take.
+
+**Route yourself:**
+
+| You have... | Go to |
+|---|---|
+| An exact error message / known symptom | Search the vault for it → specific incident note in the tech folder |
+| A tech, but no clue yet | That tech's entry file: [[KUBERNETES-TROUBLESHOOTING]], [[DOCKER-TROUBLESHOOTING]] |
+| No idea which tech | Follow the general flow below: step 3 tells you which layer/tech is broken |
+
+**General flow** (tool-agnostic, tech entry files reuse these step numbers):
+
+```
+1. What changed, and when?   config history (VCS/PRs), deploy history (CI/CD, GitOps),
+                             recent objects in the system → compare with symptom start
+2. Big picture               is the platform itself healthy?
+3. Follow the request        outside → in, test each hop, stop at the first broken one
+                             refused/timeout = network | 404 = routing | 502/503 = backend
+4. Events / alerts           keep only what repeats now or started with the symptom
+5. One hypothesis            → one change → re-test. Verify with tools, not eyes.
+6. Fix in source of truth    → deploy → re-test every route (non-regression)
+7. Recurring / non-obvious?  write a specific incident note in the tech folder
+```
+
+**Incident phases** (production): detect → assess impact → **mitigate first** (rollback, restart) → diagnose root cause → fix → blameless post-mortem.
+
+Sources: Google SRE book, *Managing Incidents* and *Postmortem Culture* (sre.google/sre-book) · PagerDuty Incident Response (response.pagerduty.com)
 
 ---
 
@@ -54,56 +86,58 @@ tags:
 
 ```
 troubleshooting/
+├── TROUBLESHOOTING.md                      # this file: general flow + router
+├── kubernetes/
+│   └── KUBERNETES-TROUBLESHOOTING.md       # entry: where to start on K8s
 ├── docker/
+│   ├── DOCKER-TROUBLESHOOTING.md           # entry: where to start on Docker
 │   ├── restart-config-not-applied.md
 │   └── disk-full-logs.md
 ├── monitoring/
 │   └── grafana-no-data.md
-├── cloudflare/
-│   └── cloudflare-worker-shadows-origin-rule.md
-└── README.md
+└── cloudflare/
+    └── cloudflare-worker-shadows-origin-rule.md
 ```
 
 ### Organization
 
 | Folder | Contains |
 |--------|----------|
+| `kubernetes/` | Cluster, workload, routing issues |
 | `docker/` | Container runtime errors |
 | `monitoring/` | Grafana, Prometheus issues |
+| `cloudflare/` | Workers / DNS routing issues |
 
----
-
-## 🚀 Quick Start
-
-### Emergency Response
-
-```
-1. Assess severity and impact
-2. Check recent changes (git log, deployments)
-3. Search this repo for similar errors
-4. Apply known fix or rollback
-5. Monitor and verify
-6. Document post-mortem
-```
-
-### By Level
-
-| Level | Start Here | Goal |
-|-------|------------|------|
-| Beginner | [[restart-config-not-applied]] | Debug containers |
-| Intermediate | [[disk-full-logs]] | Disk management |
-| Advanced | [[grafana-no-data]] | Monitoring debug |
+**Two levels per tech**: an UPPERCASE entry file (`<TECH>-TROUBLESHOOTING.md`) = where to start when you have no clue yet; other files = specific incidents.
 
 ---
 
 ## 📂 Categories
 
-### 🐳 Docker (2)
+### ☸️ Kubernetes (1)
+
+**Focus**: Cluster health, workloads, Service/Ingress routing
+
+| Document | Description | Status |
+|----------|-------------|--------|
+| [[KUBERNETES-TROUBLESHOOTING]] | Entry: commands for each step of the general flow | ✅ |
+
+**Quick Diagnostic**:
+```bash
+kubectl get nodes                    # all Ready?
+kubectl get pods -A                  # not Running? restarts climbing?
+kubectl get events -A --sort-by=.lastTimestamp
+```
+
+---
+
+### 🐳 Docker (3)
 
 **Focus**: Container runtime and build issues
 
 | Document | Description | Status |
 |----------|-------------|--------|
+| [[DOCKER-TROUBLESHOOTING]] | Entry: commands for each step of the general flow | ✅ |
 | [[restart-config-not-applied]] | Config changes not applied after restart | ✅ |
 | [[disk-full-logs]] | Disk full due to container logs | ✅ |
 
@@ -163,21 +197,25 @@ curl -s -o /dev/null -w '%{content_type}\n' "https://example.com/<origin-rule-pa
 
 ### Navigation
 
-- **By Technology**: Browse category folders
+- **No clue yet**: [🧭 Start Here](#-start-here) → tech entry file
 - **By Error**: Search exact error message
+- **By Technology**: Browse category folders
 - **By Severity**: Filter by impact level
 
 ### Conventions
 
 | Type | Format | Example |
 |------|--------|---------|
-| Files | `error-type.md` | `disk-full-logs.md` |
+| Tech entry file | `<TECH>-TROUBLESHOOTING.md` | `KUBERNETES-TROUBLESHOOTING.md` |
+| Incident files | `error-type.md` | `disk-full-logs.md` |
 | Folders | `technology/` | `docker/` |
 | Links | `[[file-name]]` | `[[disk-full-logs]]` |
 
+A new tech folder starts with its entry file (same step numbers as the general flow); specific incidents are added next to it.
+
 ### Document Structure
 
-Each troubleshooting guide includes:
+Each incident guide follows [[troubleshooting-template]]:
 - **Error Signature**: Exact message
 - **Root Cause**: Why it happens
 - **Diagnostic Steps**: How to investigate
@@ -201,7 +239,7 @@ Each troubleshooting guide includes:
 
 - **Exact Errors**: Include exact error messages
 - **Tested Solutions**: Only document verified fixes
-- **Root Cause**: Always explain why it happens
+- **Root Cause**: Always explain why it happens (5 whys: go past the technical cause)
 - **Prevention**: Include how to avoid in future
 
 ### Contributing
@@ -210,18 +248,7 @@ Each troubleshooting guide includes:
 2. Include exact error messages
 3. Test solutions before documenting
 4. Add prevention strategies
-5. Update category table above
-
-### Debugging Methodology
-
-```
-1. Observe → What is the exact error?
-2. Gather  → Collect logs, metrics, context
-3. Test    → Verify each hypothesis
-4. Fix     → Apply solution
-5. Verify  → Confirm resolution
-6. Document → Add to troubleshooting guide
-```
+5. Update category table above and the stats below
 
 ### Quality Checklist
 
@@ -245,6 +272,8 @@ Each troubleshooting guide includes:
 
 ### External
 
+- [Google SRE book](https://sre.google/sre-book/table-of-contents/)
+- [PagerDuty Incident Response](https://response.pagerduty.com/)
 - [Stack Overflow](https://stackoverflow.com/)
 - [Server Fault](https://serverfault.com/)
 - [DevOps Stack Exchange](https://devops.stackexchange.com/)
@@ -253,9 +282,9 @@ Each troubleshooting guide includes:
 
 ## 📊 Stats
 
-- **Documents**: 4
-- **Categories**: 3
-- **Last Updated**: 2026-07-21
+- **Documents**: 6
+- **Categories**: 4
+- **Last Updated**: 2026-12-02
 - **Completion**: 10%
 
 ---

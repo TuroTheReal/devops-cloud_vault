@@ -150,6 +150,8 @@ After completing this path, you'll be ready for:
 
 ## 🔧 Troubleshooting
 
+**Start here (no clue yet)**: [[DOCKER-TROUBLESHOOTING]]
+
 **Common issues and solutions**:
 
 1. **[[troubleshooting/docker/restart-config-not-applied]]** ⭐⭐
