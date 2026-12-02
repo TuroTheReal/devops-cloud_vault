@@ -8,7 +8,7 @@ tags:
   - status/learning
 created: 2026-01-20
 difficulty: 2
-time-to-master: 2h
+time-to-learn: 2h
 ---
 
 # Semantic Versioning - Git

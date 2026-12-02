@@ -7,7 +7,7 @@ tags:
   - status/learned
 created: 2025-01-07
 difficulty: 3
-time-to-master: 4h
+time-to-learn: 4h
 ---
 
 # Alerting Best Practices - Monitoring

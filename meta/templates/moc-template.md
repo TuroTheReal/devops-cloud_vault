@@ -27,7 +27,7 @@ status: active
 ## 📚 Learning Path
 
 <!-- Time rules:
-     - (Xh) = the concept's time-to-master: same value in every MOC that lists it
+     - (Xh) = the concept's time-to-learn: same value in every MOC that lists it
      - Phase total = sum of its items; Total estimated time = sum of phases
      - No "completed" status: a time means it was studied. Only mark future work: "(planned)" -->
 

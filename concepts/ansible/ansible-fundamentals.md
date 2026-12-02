@@ -6,7 +6,7 @@ tags:
   - status/learned
 created: 2025-01-21
 difficulty: 3
-time-to-master: 12h
+time-to-learn: 12h
 ---
 
 # Ansible Fundamentals - Configuration Management

@@ -8,7 +8,7 @@ tags:
   - status/learned
 created: 2025-12-26
 difficulty: 2
-time-to-master: 6h
+time-to-learn: 6h
 ---
 
 # Docker Compose Basics

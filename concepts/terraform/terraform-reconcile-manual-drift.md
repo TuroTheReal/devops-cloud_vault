@@ -8,7 +8,7 @@ tags:
   - status/learning
 created: 2026-07-21
 difficulty: 4
-time-to-master: 8h
+time-to-learn: 8h
 ---
 
 # Reconcile Manual Drift (cutover → align → decommission) - Terraform

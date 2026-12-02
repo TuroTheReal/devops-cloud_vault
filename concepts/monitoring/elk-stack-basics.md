@@ -11,7 +11,7 @@ tags:
 created: 2025-12-23
 updated: 2025-12-23
 difficulty: 4
-time-to-master: 10h
+time-to-learn: 10h
 ---
 
 # ELK Stack - Elasticsearch, Logstash, Kibana

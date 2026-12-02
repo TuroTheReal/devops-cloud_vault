@@ -7,7 +7,7 @@ tags:
   - status/learned
 created: 2025-12-26
 difficulty: 2
-time-to-master: 2h
+time-to-learn: 2h
 ---
 
 # Why Containers? - Docker

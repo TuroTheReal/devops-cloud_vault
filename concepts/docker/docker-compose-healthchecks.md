@@ -8,7 +8,7 @@ tags:
 created: 2025-12-23
 updated: 2026-12-02
 difficulty: 2
-time-to-master: 3h
+time-to-learn: 3h
 ---
 
 # Docker Compose - Healthchecks

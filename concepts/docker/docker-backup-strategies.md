@@ -7,7 +7,7 @@ tags:
   - status/learning
 created: 2026-01-20
 difficulty: 3
-time-to-master: 10h
+time-to-learn: 10h
 ---
 
 # Docker Backup Strategies - Docker

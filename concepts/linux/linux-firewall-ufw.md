@@ -10,7 +10,7 @@ tags:
 created: 2025-12-26
 updated: 2026-12-02
 difficulty: 2
-time-to-master: 2h30
+time-to-learn: 2h30
 ---
 
 # UFW - Uncomplicated Firewall

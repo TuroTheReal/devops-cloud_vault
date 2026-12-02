@@ -6,7 +6,7 @@ tags:
   - status/learning
 created: 2025-01-21
 difficulty: 3
-time-to-master: 20h
+time-to-learn: 20h
 ---
 
 # AWS Fundamentals - Cloud Services Overview

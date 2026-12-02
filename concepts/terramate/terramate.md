@@ -8,7 +8,7 @@ tags:
   - status/learning
 created: 2026-07-22
 difficulty: 3
-time-to-master: 5h
+time-to-learn: 5h
 ---
 
 # Terramate - Terraform Stack Orchestration

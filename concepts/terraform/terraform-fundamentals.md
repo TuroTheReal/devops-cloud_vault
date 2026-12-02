@@ -7,7 +7,7 @@ tags:
   - status/learned
 created: 2025-01-21
 difficulty: 4
-time-to-master: 15h
+time-to-learn: 15h
 ---
 
 # Terraform Fundamentals - Infrastructure as Code

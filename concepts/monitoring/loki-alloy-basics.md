@@ -9,7 +9,7 @@ tags:
   - status/learning
 created: 2026-01-19
 difficulty: 3
-time-to-master: 8h
+time-to-learn: 8h
 ---
 
 # Loki & Alloy - Lightweight Logs for Grafana

@@ -370,7 +370,7 @@ cat concepts/docker/docker-why-containers.md
 
 ### I Write, Claude Reviews
 - **Core infra** (K8s, IaC, networking, CI/CD, observability): written by me, Claude reviews and explains
-- **Game Days**: Claude breaks a lab project, I diagnose and fix alone
+- **Game Days** (for chaos engineering purposes): Claude breaks a lab project, I diagnose and fix alone
 - Rules: `meta/guides/claude-guide.md`
 
 ### Active Learning Cycle

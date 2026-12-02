@@ -5,10 +5,10 @@ tags:
   - status/learning
 created: YYYY-MM-DD
 difficulty: 2
-time-to-master: 4h
+time-to-learn: 4h
 ---
 
-<!-- time-to-master = the (Xh) shown for this concept in every MOC (keep them equal) -->
+<!-- time-to-learn = the (Xh) shown for this concept in every MOC (keep them equal) -->
 
 # [Concept] - [Technology]
 
