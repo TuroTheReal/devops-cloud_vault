@@ -7,9 +7,9 @@ tags:
   - dynamic-routing
   - status/learned
 created: 2025-12-23
-updated: 2025-12-23
+updated: 2026-12-02
 difficulty: 4
-time-to-master: 8h
+time-to-master: 10h
 ---
 
 # Traefik - Docker Swarm Integration & Dynamic Routing

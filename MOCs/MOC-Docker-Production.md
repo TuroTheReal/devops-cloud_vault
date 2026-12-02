@@ -5,7 +5,7 @@ tags:
   - containers
   - production
 created: 2025-12-26
-updated: 2026-01-20
+updated: 2026-12-02
 status: active
 ---
 
@@ -73,7 +73,7 @@ Master Docker from fundamentals to production orchestration. You'll understand w
 
 ---
 
-### Phase 3: Production Clustering (22h total)
+### Phase 3: Production Clustering (24h total)
 
 **Goal**: Deploy to production with high availability and automated recovery
 
@@ -81,7 +81,7 @@ Master Docker from fundamentals to production orchestration. You'll understand w
    - **Why now**: Compose is dev-only - production needs clustering, scaling, failover
    - **You'll learn**: Managers vs workers, services vs containers, desired state reconciliation, stacks, service scaling
 
-9. **[[docker-swarm-overlay-networks]]** ⭐⭐⭐⭐ (4h)
+9. **[[docker-swarm-overlay-networks]]** ⭐⭐⭐⭐ (6h)
    - **Why now**: Swarm services span multiple nodes - need multi-host networking
    - **You'll learn**: Overlay networks, service discovery across nodes, routing mesh, load balancing
 
@@ -93,15 +93,15 @@ Master Docker from fundamentals to production orchestration. You'll understand w
 
 ---
 
-### Phase 4: Production Infrastructure (11h total)
+### Phase 4: Production Infrastructure (20h total)
 
 **Goal**: Add reverse proxy, SSL, and backup strategies for production-ready setup
 
-11. **[[traefik-integration]]** ⭐⭐⭐⭐ (8h)
+11. **[[traefik-integration]]** ⭐⭐⭐⭐ (10h)
     - **Why now**: Production apps need HTTPS, routing, SSL termination - Traefik automates this
     - **You'll learn**: Automatic service discovery, Let's Encrypt SSL, path-based routing, load balancing, middleware basics
 
-12. **[[docker-backup-strategies]]** ⭐⭐⭐ (3h)
+12. **[[docker-backup-strategies]]** ⭐⭐⭐ (10h)
     - **Why now**: Data loss = game over - plan backups before disaster
     - **You'll learn**: Volume backup, image export/compression, automation scripts, restore testing
     - **Current status**: Semi-auto via Taskfile, image compression, volumes datés (Prometheus, Grafana). Pas encore full auto. DB non géré (bare metal, pas de container DB pour l'instant).
@@ -127,12 +127,12 @@ Master Docker from fundamentals to production orchestration. You'll understand w
 |-------|----------|------|
 | Phase 1: Fundamentals | 4 | 20h |
 | Phase 2: Multi-Container | 3 | 15h |
-| Phase 3: Clustering | 3 | 22h |
-| Phase 4: Production | 2 | 11h |
-| **TOTAL** | **12** | **68h** |
+| Phase 3: Clustering | 3 | 24h |
+| Phase 4: Production | 2 | 20h |
+| **TOTAL** | **12** | **79h** |
 
 ```yaml
-Total estimated time: 68h
+Total estimated time: 79h
 Difficulty: ⭐⭐⭐⭐ (4/5) - Swarm et Traefik sont complexes pour un débutant
 Prerequisites: [[linux-basics]], [[networking-fundamentals]] (understand ports, IPs)
 ```

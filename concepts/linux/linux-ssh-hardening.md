@@ -7,9 +7,9 @@ tags:
   - hardening
   - status/learned
 created: 2025-12-26
-updated: 2025-12-26
+updated: 2026-12-02
 difficulty: 3
-time-to-master: 1h30
+time-to-master: 2h30
 ---
 
 # SSH Hardening - Production Security

@@ -4,7 +4,7 @@ tags:
   - aws
   - cloud
 created: 2025-01-22
-updated: 2025-01-22
+updated: 2026-12-02
 status: active
 ---
 
@@ -28,11 +28,11 @@ Master AWS core services to provision, secure, and manage cloud infrastructure. 
 
 ## 📚 Learning Path
 
-### Phase 1: AWS Basics (10h total) ✅ Completed
+### Phase 1: AWS Basics (20h total)
 
 **Goal**: Understand core AWS concepts and deploy your first EC2 instance securely.
 
-1. **[[concepts/aws/aws-fundamentals]]** ⭐⭐⭐ (10h)
+1. **[[concepts/aws/aws-fundamentals]]** ⭐⭐⭐ (20h)
    - **Why first**: Foundation for everything else on AWS
    - **You'll learn**: EC2, IAM (Users/Roles/Policies), Security Groups, basic services overview
 
@@ -97,17 +97,18 @@ Master AWS core services to provision, secure, and manage cloud infrastructure. 
 ## 📊 Progress Tracking
 
 ```yaml
-Total estimated time: 10h completed / ~50h planned
+Total estimated time: ~70h (20h + ~50h planned)
 Difficulty: ⭐⭐⭐ (3/5)
 Prerequisites: [[MOCs/MOC-Networking-Fundamentals]], [[MOCs/MOC-Linux-Security]]
 ```
 
-| Phase | Status | Time |
-|-------|--------|------|
-| Phase 1: AWS Basics | ✅ Completed | 10h |
-| Phase 2: Networking & Storage | ⏳ Planned | ~15h |
-| Phase 3: Databases & Managed | ⏳ Planned | ~15h |
-| Phase 4: Containers & Serverless | ⏳ Planned | ~20h |
+| Phase | Time |
+|-------|------|
+| Phase 1: AWS Basics | 20h |
+| Phase 2: Networking & Storage (planned) | ~15h |
+| Phase 3: Databases & Managed (planned) | ~15h |
+| Phase 4: Containers & Serverless (planned) | ~20h |
+| **TOTAL** | **~70h** |
 
 ---
 
