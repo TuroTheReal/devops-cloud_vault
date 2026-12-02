@@ -9,7 +9,7 @@ tags:
 created: 2025-12-23
 updated: 2025-12-23
 difficulty: 4
-time-to-master: 6h
+time-to-learn: 6h
 ---
 
 # Docker Swarm - Overlay Networks

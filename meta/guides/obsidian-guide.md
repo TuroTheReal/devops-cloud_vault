@@ -130,6 +130,7 @@ Makes markdown table editing easier
 ```yaml
 tags: [status/discovering]   # Initial discovery
 tags: [status/learning]      # Learning in progress
+tags: [status/learned]       # Learned: I can work with it (not mastered)
 tags: [status/practiced]     # Applied in project
 tags: [status/mastered]      # Mastered
 tags: [status/review]        # Needs review
@@ -156,7 +157,7 @@ tags: [concept, docker, swarm, networking, status/mastered]
 created: 2025-12-23
 updated: 2025-12-23
 difficulty: ⭐⭐⭐⭐ (4/5)
-time-to-master: 8h
+time-to-learn: 8h
 next-review: 2026-01-23
 ---
 ```
@@ -167,7 +168,7 @@ next-review: 2026-01-23
 
 ### Concepts to Review
 ```dataview
-TABLE difficulty, time-to-master, next-review
+TABLE difficulty, time-to-learn, next-review
 FROM "concepts"
 WHERE contains(tags, "status/learning")
 SORT next-review ASC
@@ -191,7 +192,7 @@ SORT file.ctime DESC
 
 ### Mastered Technologies
 ```dataview
-TABLE difficulty, time-to-master
+TABLE difficulty, time-to-learn
 FROM "concepts"
 WHERE contains(tags, "status/mastered")
 SORT difficulty DESC
@@ -290,7 +291,7 @@ tags: [concept, TECHNOLOGY, status/learning]
 created: {{date}}
 updated: {{date}}
 difficulty: ⭐⭐ (2/5)
-time-to-master: Xh
+time-to-learn: Xh
 \`\`\`
 
 **Prerequisites**: [[prerequisite-1]], [[prerequisite-2]]

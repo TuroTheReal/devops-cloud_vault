@@ -7,7 +7,7 @@ tags:
   - status/learned
 created: 2025-12-30
 difficulty: 2
-time-to-master: 6h
+time-to-learn: 6h
 ---
 
 # Git/GitHub Fundamentals

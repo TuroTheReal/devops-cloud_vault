@@ -9,7 +9,7 @@ tags:
 created: 2025-12-23
 updated: 2026-12-02
 difficulty: 3
-time-to-master: 8h
+time-to-learn: 8h
 ---
 
 # Prometheus & Grafana - Metrics Monitoring
@@ -154,7 +154,7 @@ curl http://localhost:9093/api/v2/status
 
 ```yaml
 Total time: 12h (60% assisted / 40% autonomous)
-Used in: [[2024-XX-transcendence-monitoring]]
+Used in: [[2024-07-transcendence-monitoring]], [[2025-12-glasck-deployment]]
 ```
 
 ---

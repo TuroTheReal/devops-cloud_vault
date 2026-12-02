@@ -165,6 +165,13 @@ docker inspect <container_name> --format '{{.HostConfig.LogConfig}}'
 
 ---
 
+## 🔗 Related Issues
+
+- [[DOCKER-TROUBLESHOOTING]] - where to start on Docker
+- [[restart-config-not-applied]] - recreate vs restart (needed to apply log limits)
+
+---
+
 ## 📊 Stats
 
 ```yaml

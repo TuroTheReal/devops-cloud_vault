@@ -3,10 +3,10 @@ tags:
   - concept
   - aws
   - cloud
-  - status/learning
+  - status/learned
 created: 2025-01-21
 difficulty: 3
-time-to-master: 20h
+time-to-learn: 20h
 ---
 
 # AWS Fundamentals - Cloud Services Overview
@@ -341,6 +341,30 @@ egress {
 
 **Time wasted**: 1h
 **Lesson**: Security Groups = deny by default. Think about both directions (in + out).
+
+---
+
+## 🧠 Retrieval Practice
+
+Test your understanding without looking back:
+
+<details>
+<summary><strong>Q1:</strong> Why give an EC2 instance an IAM role instead of putting access keys on it?</summary>
+
+**Answer**: A role gives temporary credentials, rotated automatically, and nothing secret is stored on the machine. Access keys are long-lived: if the instance or the repo leaks, the keys leak too.
+</details>
+
+<details>
+<summary><strong>Q2:</strong> Your EC2 instance cannot run `apt update`. Inbound SSH works. What do you check first and why?</summary>
+
+**Answer**: The Security Group egress rules. Security Groups deny by default in both directions: an SG with only ingress rules blocks all outbound traffic.
+</details>
+
+<details>
+<summary><strong>Q3:</strong> Security Groups are stateful. What does that mean in practice?</summary>
+
+**Answer**: Return traffic of an allowed connection is allowed automatically: if inbound 443 is allowed, the responses go out without an egress rule for them. Only new connections are checked against the rules.
+</details>
 
 ---
 

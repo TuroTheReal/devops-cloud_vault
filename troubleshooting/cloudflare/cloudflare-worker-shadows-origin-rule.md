@@ -84,7 +84,7 @@ curl -sI https://example.com/ | head -1     # 200
 
 ---
 
-## 🔗 Related
+## 🔗 Related Issues
 
 **Deep understanding**: [[cloudflare-custom-domain-vs-route]], [[cloudflare-request-traffic-sequence]]
 **Discipline**: [[safe-production-changes]]

@@ -368,7 +368,7 @@ curl http://admin:admin@localhost:3000/api/datasources
 echo '{"message":"test"}' | nc localhost 5000
 ```
 
-**Added to Cheatsheet**: [[cheatsheets/monitoring/elk-commands]], [[cheatsheets/monitoring/prometheus-commands]]
+**Added to Cheatsheet**: [[promql-commands]] (Prometheus queries); ELK cheatsheet still to write ([[cheatsheets/monitoring/elk-commands]])
 
 ---
 
@@ -409,8 +409,8 @@ echo '{"message":"test"}' | nc localhost 5000
 - [x] Extract [[concepts/monitoring/elk-stack-basics]] (10h) - ELK configuration, JVM tuning, retention
 - [x] Extract [[concepts/monitoring/prometheus-grafana-basics]] (8h) - Metrics, provisioning, dashboards
 - [x] Update [[concepts/docker/docker-compose-healthchecks]] with ELK examples (included)
-- [x] Create [[cheatsheets/monitoring/elk-commands]] with useful queries (pending)
-- [x] Create [[cheatsheets/monitoring/prometheus-commands]] with API calls (pending)
+- [ ] Create [[cheatsheets/monitoring/elk-commands]] with useful queries
+- [ ] Add Prometheus API calls to [[promql-commands]]
 
 **Extraction completed**: 18h (concepts documented)
 

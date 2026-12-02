@@ -9,7 +9,7 @@ tags:
 created: 2026-07-21
 updated: 2026-07-22
 difficulty: 4
-time-to-master: 12h
+time-to-learn: 12h
 ---
 
 # Custom Domain vs Route - Cloudflare Workers

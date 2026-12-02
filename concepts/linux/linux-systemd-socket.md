@@ -9,7 +9,7 @@ tags:
 created: 2025-12-26
 updated: 2026-12-02
 difficulty: 3
-time-to-master: 3h
+time-to-learn: 3h
 ---
 
 # systemd Socket Activation

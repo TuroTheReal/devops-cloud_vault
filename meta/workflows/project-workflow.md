@@ -275,6 +275,8 @@ Re-upload to Project:
 
 ## 📋 PHASE 6: Game Day (each milestone + project end, 1-2h)
 
+> For chaos engineering purposes, we run Game Days: a planned exercise where a failure is injected in a lab and I detect and fix it alone.
+
 **Goal**: practice the debug workflow alone before delegating to AI, and really understand my own project.
 
 ### Rules

@@ -97,7 +97,7 @@ devops-cloud_vault/
 │
 ├── 🚀 projects/              # Real-world learning reports
 │   ├── 2024-11-ft-ping-traceroute/      # Network programming (C, ICMP)
-│   ├── 2024-XX-transcendence-monitoring/# Observability (ELK, Prometheus, Grafana)
+│   ├── 2024-07-transcendence-monitoring/# Observability (ELK, Prometheus, Grafana)
 │   ├── 2025-01-aws-terraform-ansible/   # IaC WordPress deployment on AWS
 │   ├── 2025-12-glasck-deployment/       # Docker Swarm production deployment
 │   ├── 2025-12-vps-hetzner-init-setup/  # VPS setup & hardening
@@ -219,7 +219,7 @@ cat concepts/docker/docker-why-containers.md
 - System monitoring and log analysis
 - VPS initial setup (Hetzner)
 
-**Estimated time**: 18h (see MOC)
+**Estimated time**: 24h (see MOC)
 **Projects**: [VPS Hetzner Init Setup](projects/2025-12-vps-hetzner-init-setup/2025-12-vps-hetzner-init-setup.md)
 **MOC**: [MOC-Linux-Security](MOCs/MOC-Linux-Security.md)
 
@@ -370,7 +370,7 @@ cat concepts/docker/docker-why-containers.md
 
 ### I Write, Claude Reviews
 - **Core infra** (K8s, IaC, networking, CI/CD, observability): written by me, Claude reviews and explains
-- **Game Days**: Claude breaks a lab project, I diagnose and fix alone
+- **Game Days** (for chaos engineering purposes): Claude breaks a lab project, I diagnose and fix alone
 - Rules: `meta/guides/claude-guide.md`
 
 ### Active Learning Cycle

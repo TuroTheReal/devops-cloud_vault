@@ -7,7 +7,7 @@ tags:
   - status/learning
 created: 2026-07-21
 difficulty: 3
-time-to-master: 7h
+time-to-learn: 7h
 ---
 
 # Proxied DNS Records & Placeholders - Cloudflare

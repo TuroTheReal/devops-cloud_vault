@@ -211,7 +211,7 @@ curl -s -o /dev/null -w '%{content_type}\n' "https://example.com/<origin-rule-pa
 | Folders | `technology/` | `docker/` |
 | Links | `[[file-name]]` | `[[disk-full-logs]]` |
 
-A new tech folder starts with its entry file (same step numbers as the general flow); specific incidents are added next to it.
+A new tech folder starts with its entry file ([[troubleshooting-entry-template]], same step numbers as the general flow); specific incidents ([[troubleshooting-template]]) are added next to it.
 
 ### Document Structure
 

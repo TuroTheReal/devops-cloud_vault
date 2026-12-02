@@ -437,7 +437,7 @@ docker service ps glasck_front-website --filter "desired-state=running"
 
 ### Follow-up (Month 1)
 - [ ] Retention test: Deep recall of all components (Day +30)
-- [ ] Implement Prometheus + Grafana
+- [x] Implement Prometheus + Grafana, logs with Loki ([[prometheus-grafana-basics]], [[loki-alloy-basics]])
 - [ ] Add automated backups to Taskfile
 - [ ] Document infrastructure costs and optimize
 
@@ -454,7 +454,7 @@ docker service ps glasck_front-website --filter "desired-state=running"
   - `config/traefik/traefik.yml` - Reverse proxy config
 
 ### Related Projects
-- [[projects/2024-XX-transcendence-monitoring]] - Monitoring stack (ELK, Prometheus, Grafana)
+- [[2024-07-transcendence-monitoring]] - Separate project, same skills (infra + monitoring). There: ELK + Prometheus/Grafana. Here: Grafana ecosystem only, no ELK
 - Future: Multi-node cluster deployment
 - Future: CI/CD integration
 

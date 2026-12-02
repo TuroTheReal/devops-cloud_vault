@@ -55,12 +55,13 @@ tags:
 
 ```
 meta/
-├── templates/              # 7 templates
+├── templates/              # 8 templates
 │   ├── concept-template.md
 │   ├── cheatsheet-template.md
 │   ├── moc-template.md
 │   ├── project-template.md
 │   ├── troubleshooting-template.md
+│   ├── troubleshooting-entry-template.md
 │   ├── github-project-readme-template.md
 │   └── vault-index-template.md
 ├── guides/                 # 4 guides
@@ -109,7 +110,7 @@ graph LR
 
 ## 📂 Categories
 
-### 📝 Templates (7)
+### 📝 Templates (8)
 
 **Focus**: Reusable document skeletons
 
@@ -120,6 +121,7 @@ graph LR
 | [[moc-template]] | Map of Content structure | ✅ |
 | [[project-template]] | Project learning report | ✅ |
 | [[troubleshooting-template]] | Debug guide format | ✅ |
+| [[troubleshooting-entry-template]] | `<TECH>-TROUBLESHOOTING.md` entry file per tech | ✅ |
 | [[github-project-readme-template]] | Project repo README | ✅ |
 | [[vault-index-template]] | Vault section README | ✅ |
 

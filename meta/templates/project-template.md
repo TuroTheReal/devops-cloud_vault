@@ -134,7 +134,7 @@ status: completed
 
 - [ ] Extract [[concepts/tech/concept-1]] (30 min)
 - [ ] Update [[cheatsheets/tech/tool-commands]] with commands
-- [ ] Create [[troubleshooting/issue-name]] if needed
+- [ ] Create troubleshooting/<tech>/issue-name.md if needed ([[troubleshooting-template]]) and list it in [[<TECH>-TROUBLESHOOTING]]
 
 ---
 

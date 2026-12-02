@@ -6,7 +6,7 @@ tags:
   - status/learning
 created: 2026-07-21
 difficulty: 4
-time-to-master: 6h
+time-to-learn: 6h
 ---
 
 # Request Traffic Sequence - Cloudflare

@@ -12,6 +12,10 @@ time-to-fix: Xmin
 
 # [Error/Issue Name] - Quick Fix
 
+<!-- File: troubleshooting/<tech>/<error-type>.md
+     Once written, add it to the "Specific incidents" list of the tech entry file. -->
+
+**Tech entry (no clue yet? start there)**: [[<TECH>-TROUBLESHOOTING]]
 **Related concept**: [[concepts/technology/related-concept]]
 **Affected versions**: Technology vX.X+
 
@@ -102,8 +106,8 @@ command-to-check-config
 
 ## 🔗 Related Issues
 
-- [[troubleshooting/related-issue-1]]
-- [[troubleshooting/related-issue-2]]
+- [[related-issue-1]]
+- [[related-issue-2]]
 
 **For deep understanding**: See [[concepts/technology/detailed-concept]]
 

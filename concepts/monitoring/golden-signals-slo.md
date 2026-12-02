@@ -7,7 +7,7 @@ tags:
   - status/learned
 created: 2025-01-07
 difficulty: 3
-time-to-master: 6h
+time-to-learn: 6h
 ---
 
 # Golden Signals & SLO/SLI/SLA - Monitoring
@@ -204,7 +204,7 @@ groups:
 
 ```yaml
 Total time: 6h (60% assisted / 40% autonomous)
-Used in: [[2024-XX-transcendence-monitoring]], [[2025-12-glasck-deployment]]
+Used in: [[2024-07-transcendence-monitoring]], [[2025-12-glasck-deployment]]
 ```
 
 ---

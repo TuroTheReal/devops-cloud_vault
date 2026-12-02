@@ -9,7 +9,7 @@ tags:
   - status/learning
 created: 2026-07-22
 difficulty: 2
-time-to-master: 8h
+time-to-learn: 8h
 ---
 
 # Cloud Fundamentals - Compute, Storage, Service Models

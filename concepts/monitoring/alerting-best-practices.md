@@ -7,7 +7,7 @@ tags:
   - status/learned
 created: 2025-01-07
 difficulty: 3
-time-to-master: 4h
+time-to-learn: 4h
 ---
 
 # Alerting Best Practices - Monitoring
@@ -173,7 +173,7 @@ If not resolved in 15 min → @oncall-lead
 
 ```yaml
 Total time: 4h (50% assisted / 50% autonomous)
-Used in: [[2024-XX-transcendence-monitoring]], [[2025-12-glasck-deployment]]
+Used in: [[2024-07-transcendence-monitoring]], [[2025-12-glasck-deployment]]
 ```
 
 ---

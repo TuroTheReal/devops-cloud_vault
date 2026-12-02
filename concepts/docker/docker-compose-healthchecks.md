@@ -8,7 +8,7 @@ tags:
 created: 2025-12-23
 updated: 2026-12-02
 difficulty: 2
-time-to-master: 3h
+time-to-learn: 3h
 ---
 
 # Docker Compose - Healthchecks
@@ -285,7 +285,7 @@ Test your understanding without looking back:
 
 ```yaml
 Total time: 6h30 (60% assisted / 40% autonomous)
-Used in: [[2025-12-glasck-deployment]], [[2024-XX-transcendence-monitoring]]
+Used in: [[2025-12-glasck-deployment]], [[2024-07-transcendence-monitoring]]
 ```
 
 ---

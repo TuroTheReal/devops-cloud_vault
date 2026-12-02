@@ -8,7 +8,7 @@ tags:
   - status/learning
 created: 2026-07-21
 difficulty: 2
-time-to-master: 6h
+time-to-learn: 6h
 ---
 
 # Workers vs Pages - Cloudflare

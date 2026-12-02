@@ -6,10 +6,10 @@ tags:
   - alloy
   - grafana
   - logs
-  - status/learning
+  - status/learned
 created: 2026-01-19
 difficulty: 3
-time-to-master: 8h
+time-to-learn: 8h
 ---
 
 # Loki & Alloy - Lightweight Logs for Grafana
@@ -321,6 +321,30 @@ Simple string match catches everything containing "error" - including normal log
 **Simple rule**:
 - You have Prometheus + Grafana → **Loki**
 - You need full-text search or analytics → **ELK**
+
+---
+
+## 🧠 Retrieval Practice
+
+Test your understanding without looking back:
+
+<details>
+<summary><strong>Q1:</strong> What does Loki index, and what does it change in how you search?</summary>
+
+**Answer**: Only labels, not log content. You first select streams by label (container, service), then filter the lines: you never full-text search all logs like in ELK.
+</details>
+
+<details>
+<summary><strong>Q2:</strong> Why should you avoid high-cardinality labels (user id, request id) in Loki?</summary>
+
+**Answer**: Each unique label combination creates a new stream: too many streams make the index explode and queries slow. Put such values in the log line and filter with LogQL.
+</details>
+
+<details>
+<summary><strong>Q3:</strong> Prometheus says Loki is down but logs show fine in Grafana. Likely cause?</summary>
+
+**Answer**: The check itself is broken, not Loki: e.g. a Docker healthcheck using wget/curl on a distroless image that has no shell or tools. Check `/ready` from outside instead.
+</details>
 
 ---
 
