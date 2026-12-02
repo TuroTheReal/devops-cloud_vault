@@ -7,9 +7,9 @@ tags:
   - optimization
   - status/learned
 created: 2025-12-23
-updated: 2025-12-23
+updated: 2026-12-02
 difficulty: 3
-time-to-master: 4h
+time-to-master: 8h
 ---
 
 # Docker Images - Layers & Optimization

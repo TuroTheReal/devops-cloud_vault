@@ -1,0 +1,75 @@
+---
+tags:
+  - troubleshooting
+  - kubernetes
+  - incident-response
+  - index
+created: 2026-12-02
+updated: 2026-12-02
+---
+
+# Kubernetes Troubleshooting - Start Here
+
+> Where to start debugging Kubernetes when you have no clue yet.
+> Step numbers = the general flow in [[TROUBLESHOOTING]]. Specific incidents live next to this file.
+
+**Related**: [[MOC-Kubernetes-Fundamentals]]
+
+---
+
+## 1. What changed, and when?
+
+```bash
+kubectl rollout history deploy/<name>                           # deployment revisions
+kubectl get rs,pods -A --sort-by=.metadata.creationTimestamp    # newest last = recent deploy/restart
+kubectl get <kind> <name> -o yaml --show-managed-fields         # who modified it (kubectl, argocd...) and when
+kubectl apply -f <dir>                                          # if you deploy: configured = changed, unchanged = same
+```
+
+Also: config history (VCS/PRs), deploy history (CI/CD, Argo CD sync history).
+
+## 2. Big picture
+
+```bash
+kubectl get nodes -o wide          # all Ready? right INTERNAL-IP?
+kubectl get pods -A                # anything not Running/Completed? RESTARTS climbing?
+```
+
+## 3. Follow the request, outside → in. Stop at the first broken hop.
+
+```bash
+curl -v -H "Host: <x>" <ip>        # refused/timeout = network/proxy | 404 = no rule | 502/503 = no healthy backend
+kubectl get ingress                # host, service, port as expected?
+kubectl get endpoints <svc>        # empty = selector/labels mismatch or pod not Ready (count = replicas?)
+kubectl describe pod <pod>         # Events: where does Scheduled→Pulled→Started stop?
+kubectl logs <pod> [--previous]    # what the app says
+```
+
+```
+Ingress (host → svc:port) → Service (port → targetPort, selector) → Pod (labels, containerPort)
+```
+
+**Pod status**: Pending = scheduling/volume | ImagePullBackOff = image | CrashLoopBackOff = app (`logs --previous`) | Running not Ready = probe
+
+## 4. Events
+
+```bash
+kubectl get events -A --sort-by=.lastTimestamp   # keep: COUNT rising, LAST SEEN recent, or matches symptom start
+```
+
+Startup warnings that resolved (FailedMount, probe failed at boot) are noise.
+
+## 5-6. Fix and verify
+
+```bash
+kubectl get <kind> <name> -o yaml  # real state, not what you think you applied
+kubectl apply -f <dir>             # after fixing in the source of truth
+```
+
+Fix in git, not with `kubectl edit` only (drift; Argo CD selfHeal reverts it).
+
+---
+
+## Specific incidents
+
+_None yet._

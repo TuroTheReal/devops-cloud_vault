@@ -8,9 +8,9 @@ tags:
   - iptables
   - status/learned
 created: 2025-12-26
-updated: 2025-12-26
+updated: 2026-12-02
 difficulty: 2
-time-to-master: 1h
+time-to-master: 2h30
 ---
 
 # UFW - Uncomplicated Firewall

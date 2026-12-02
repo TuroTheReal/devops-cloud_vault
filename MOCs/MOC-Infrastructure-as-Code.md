@@ -5,7 +5,7 @@ tags:
   - ansible
   - iac
 created: 2025-01-22
-updated: 2025-01-22
+updated: 2026-12-02
 status: active
 ---
 
@@ -29,7 +29,7 @@ Master Infrastructure as Code to provision cloud resources (Terraform) and confi
 
 ## 📚 Learning Path
 
-### Phase 1: IaC Fundamentals (27h total) ✅ Completed
+### Phase 1: IaC Fundamentals (27h total)
 
 **Goal**: Understand the core workflow of Terraform and Ansible.
 
@@ -88,16 +88,17 @@ Master Infrastructure as Code to provision cloud resources (Terraform) and confi
 ## 📊 Progress Tracking
 
 ```yaml
-Total estimated time: 27h completed / ~50h planned
+Total estimated time: ~57h (27h + ~30h planned)
 Difficulty: ⭐⭐⭐⭐ (4/5)
 Prerequisites: [[MOCs/MOC-Linux-Security]], [[MOCs/MOC-Cloud-AWS]]
 ```
 
-| Phase | Status | Time |
-|-------|--------|------|
-| Phase 1: IaC Fundamentals | ✅ Completed | 27h |
-| Phase 2: Advanced Patterns | ⏳ Planned | ~20h |
-| Phase 3: CI/CD Integration | ⏳ Planned | ~10h |
+| Phase | Time |
+|-------|------|
+| Phase 1: IaC Fundamentals | 27h |
+| Phase 2: Advanced Patterns (planned) | ~20h |
+| Phase 3: CI/CD Integration (planned) | ~10h |
+| **TOTAL** | **~57h** |
 
 ---
 

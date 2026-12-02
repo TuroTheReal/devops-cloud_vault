@@ -263,8 +263,8 @@ Re-upload to Project:
 ### If blocked
 ```
 0-30 min: debug alone (same loop as a Game Day)
-   symptoms → logs/events/describe → hypothesis → test → repeat
-1. Create troubleshooting/<technology>/<error-type>.md ([[troubleshooting-template]])
+   TROUBLESHOOTING.md → [TECH]-TROUBLESHOOTING.md, step by step
+1. Create troubleshooting/[tech]/[issue].md ([[troubleshooting-template]])
 2. Ask Claude WITH my hypotheses and what I already ruled out
    (not "it doesn't work, fix it")
 3. Apply the solution myself, understand the why

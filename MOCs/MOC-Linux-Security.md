@@ -4,7 +4,7 @@ tags:
   - linux
   - security
 created: 2025-12-26
-updated: 2025-12-26
+updated: 2026-12-02
 status: active
 ---
 
@@ -28,43 +28,43 @@ Master the essential security practices to harden a Linux server from scratch. Y
 
 ## 📚 Learning Path
 
-### Phase 1: Linux Foundations (4h total)
+### Phase 1: Linux Foundations (8h total)
 
 **Goal**: Understand core Linux concepts required for secure system administration
 
-1. **[[linux-basics]]** ⭐ (2h)
+1. **[[linux-basics]]** ⭐ (4h)
    - **Why now**: Foundation for everything - you can't secure what you don't understand
    - **You'll learn**: File system hierarchy, permissions model, package management, and why "everything is a file" matters for security
 
-2. **[[networking-fundamentals]]** ⭐ (2h)
+2. **[[networking-fundamentals]]** ⭐ (4h)
    - **Why now**: Security requires understanding how services communicate and expose attack surfaces
    - **You'll learn**: IP addressing, ports, protocols (TCP/UDP), DNS basics, and firewall concepts
 
 ---
 
-### Phase 2: Access Control & Authentication (3h45 total)
+### Phase 2: Access Control & Authentication (7h total)
 
 **Goal**: Lock down server access and prevent unauthorized entry
 
-3. **[[linux-ssh-hardening]]** ⭐⭐ (1h30)
+3. **[[linux-ssh-hardening]]** ⭐⭐ (2h30)
    - **Why now**: SSH is your primary access point - first thing attackers target
    - **You'll learn**: Disable password auth, use SSH keys, change default port, disable root login, implement multi-factor authentication
 
-4. **[[linux-firewall-ufw]]** ⭐⭐ (1h30)
+4. **[[linux-firewall-ufw]]** ⭐⭐ (2h30)
    - **Why now**: After hardening SSH, control which ports are accessible from internet
    - **You'll learn**: UFW basics, default-deny policy, allow only necessary services, port management
 
-5. **[[linux-fail2ban]]** ⭐⭐ (45min)
+5. **[[linux-fail2ban]]** ⭐⭐ (2h)
    - **Why now**: Even with hardened SSH, automated attacks persist - need dynamic IP banning
    - **You'll learn**: Monitor logs, detect brute-force patterns, automatically ban malicious IPs, configure jails and filters
 
 ---
 
-### Phase 3: Advanced Security (2h total)
+### Phase 3: Advanced Security (3h total)
 
 **Goal**: Implement defense-in-depth with systemd and service isolation
 
-6. **[[linux-systemd-socket]]** ⭐⭐⭐ (2h)
+6. **[[linux-systemd-socket]]** ⭐⭐⭐ (3h)
    - **Why now**: After securing access, optimize how services start and isolate network exposure
    - **You'll learn**: Socket activation, on-demand service startup, reduce attack surface, file descriptor passing
 
@@ -83,7 +83,7 @@ Master the essential security practices to harden a Linux server from scratch. Y
 ## 📊 Progress Tracking
 
 ```yaml
-Total estimated time: 9h45
+Total estimated time: 18h
 Difficulty: ⭐⭐ (2/5)
 Prerequisites: None (foundational path)
 ```

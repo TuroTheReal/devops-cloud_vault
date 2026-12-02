@@ -7,7 +7,7 @@ tags:
   - dns
   - terraform
 created: 2026-07-21
-updated: 2026-07-22
+updated: 2026-12-02
 status: active
 ---
 
@@ -60,7 +60,7 @@ Understand how Cloudflare routes a request through its products (DNS → rules �
 6. **[[concepts/cloudflare/cloudflare-dns-proxied-records-and-placeholders]]** ⭐⭐⭐ (7h)
    - **Why now**: the placeholder record is half the incident fix
    - **You'll learn**: proxied vs DNS-only, placeholder records, apex/CNAME flattening
-7. **[[troubleshooting/cloudflare/cloudflare-worker-shadows-origin-rule]]** (troubleshooting)
+7. **[[troubleshooting/cloudflare/cloudflare-worker-shadows-origin-rule]]** (troubleshooting) (6h)
    - **Why now**: the incident, distilled — symptom, cause, no-downtime fix
    - **You'll learn**: why sites tied to the origin went down, and the swap that fixed it
 
@@ -117,7 +117,7 @@ Understand how Cloudflare routes a request through its products (DNS → rules �
 ## 📊 Progress Tracking
 
 ```yaml
-Total estimated time: ~90h
+Total estimated time: ~88h
 Difficulty: ⭐⭐⭐⭐ (4/5)
 Prerequisites: [[concepts/networking/networking-fundamentals]], [[concepts/terraform/terraform-fundamentals]]
 ```

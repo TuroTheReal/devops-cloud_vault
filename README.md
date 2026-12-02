@@ -112,7 +112,8 @@ devops-cloud_vault/
 │   ├── MOC-Infrastructure-as-Code.md    # Terraform & Ansible
 │   └── MOC-Cloudflare-Edge.md           # Workers, DNS, Origin Rules, cutover
 │
-├── 🔧 troubleshooting/       # Debug guides (4 entries)
+├── 🔧 troubleshooting/       # Debug guides (6 entries, one UPPERCASE entry file per tech)
+│   ├── kubernetes/           # K8s entry file (start here)
 │   ├── docker/               # Docker issues & resolutions
 │   ├── monitoring/           # Observability debug notes
 │   └── cloudflare/           # Workers/DNS routing incident
@@ -178,14 +179,14 @@ cat concepts/docker/docker-why-containers.md
 
 **Goal**: Master containerization from basics to production
 
-**Completed learnings**:
+**Covered**:
 - Docker fundamentals (containers, images, layers, volumes)
 - Multi-container orchestration with Docker Compose
 - Production clustering
 - Overlay networks, service discovery, rolling updates
 - Traefik reverse proxy with automatic SSL
 
-**Time Invested**: ~68h
+**Estimated time**: 79h (see MOC)
 **Projects**: [Glasck Deployment](projects/2025-12-glasck-deployment/2025-12-glasck-deployment.md), [Docker concepts](concepts/docker/)
 **MOC**: [MOC-Docker-Production](MOCs/MOC-Docker-Production.md)
 
@@ -195,13 +196,13 @@ cat concepts/docker/docker-why-containers.md
 
 **Goal**: Understand network protocols from Layer 3 to application layer
 
-**Completed learnings**:
+**Covered**:
 - OSI Model (Layer 3, 4, 7)
 - ICMP protocol implementation (ping, traceroute)
 - TCP/IP, DNS, ports, firewalls
 - Docker networking (bridge, overlay, service mesh)
 
-**Time Invested**: ~90h
+**Estimated time**: 40h (see MOC)
 **Projects**: [ft_ping & ft_traceroute](projects/2024-11-ft-ping-traceroute/2024-11-ft-ping-traceroute.md)
 **MOC**: [MOC-Networking-Fundamentals](MOCs/MOC-Networking-Fundamentals.md)
 
@@ -211,14 +212,14 @@ cat concepts/docker/docker-why-containers.md
 
 **Goal**: Secure and harden Linux VPS for production use
 
-**Completed learnings**:
+**Covered**:
 - SSH hardening (key-based auth, fail2ban)
 - UFW firewall configuration
 - User management and sudo hardening
 - System monitoring and log analysis
 - VPS initial setup (Hetzner)
 
-**Time Invested**: ~15h
+**Estimated time**: 18h (see MOC)
 **Projects**: [VPS Hetzner Init Setup](projects/2025-12-vps-hetzner-init-setup/2025-12-vps-hetzner-init-setup.md)
 **MOC**: [MOC-Linux-Security](MOCs/MOC-Linux-Security.md)
 
@@ -228,11 +229,11 @@ cat concepts/docker/docker-why-containers.md
 
 **Goal**: Master AWS core services for production workloads
 
-**Completed learnings**:
+**Covered**:
 - AWS fundamentals (EC2, IAM, Security Groups)
 - Basic service overview (S3, VPC, RDS, ECS, Lambda)
 
-**Time Invested**: ~10h
+**Estimated time**: ~70h incl. ~50h planned (see MOC)
 **Projects**: [AWS-Terraform-Ansible](projects/2025-01-aws-terraform-ansible/2025-01-aws-terraform-ansible.md)
 **MOC**: [MOC-Cloud-AWS](MOCs/MOC-Cloud-AWS.md)
 
@@ -242,11 +243,11 @@ cat concepts/docker/docker-why-containers.md
 
 **Goal**: Automate infrastructure provisioning and configuration
 
-**Completed learnings**:
+**Covered**:
 - Terraform workflow (init/plan/apply, tfstate, providers)
 - Ansible basics (playbooks, inventory, idempotence, modules)
 
-**Time Invested**: ~27h
+**Estimated time**: ~57h incl. ~30h planned (see MOC)
 **Projects**: [AWS-Terraform-Ansible](projects/2025-01-aws-terraform-ansible/2025-01-aws-terraform-ansible.md)
 **MOC**: [MOC-Infrastructure-as-Code](MOCs/MOC-Infrastructure-as-Code.md)
 
@@ -352,6 +353,9 @@ cat concepts/docker/docker-why-containers.md
 
 ### 3. Debugging Issues
 ```bash
+# No clue yet: general flow, then the tech entry file
+→ troubleshooting/TROUBLESHOOTING.md → troubleshooting/docker/DOCKER-TROUBLESHOOTING.md
+
 # Search for error in troubleshooting
 → troubleshooting/docker/
 
@@ -423,13 +427,13 @@ This vault will support preparation for:
 
 ## Statistics
 
-- **Total Documents**: 79 active documents (excluding meta/templates)
+- **Total Documents**: 81 active documents (excluding meta/templates)
 - **Cheatsheets**: 14 files across 11 folders (ansible, aws, cloudflare, docker × 3, github, linux × 2, loki, prometheus, taskfile, terraform, traefik)
 - **Concepts**: 42 files across 14 folders (ansible, aws, ci-cd, cloud × 2, cloudflare × 5, deployment, docker × 11, git, linux, monitoring, networking × 2, terraform × 3, terramate, traefik)
 - **Projects**: 6 real-world learning reports (~340h documented)
 - **MOCs**: 7 learning paths (Docker, Linux Security, Networking, Cloud AWS, IaC, Monitoring, Cloudflare Edge)
-- **Troubleshooting**: 4 entries (docker × 2, monitoring × 1, cloudflare × 1)
-- **Last Updated**: 2026-07-21
+- **Troubleshooting**: 6 entries (kubernetes × 1, docker × 3, monitoring × 1, cloudflare × 1)
+- **Last Updated**: 2026-12-02
 
 ## Resources
 
@@ -481,4 +485,4 @@ Blog posts documenting the learning process and context behind this project:
 
 **License**: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) - Free to use and adapt with attribution
 **Version**: 2.3
-**Last Updated**: 2026-05-01
+**Last Updated**: 2026-12-02

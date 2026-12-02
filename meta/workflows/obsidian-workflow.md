@@ -185,7 +185,8 @@ Obsidian transforms your vault into **Personal Knowledge Management (PKM)** with
 ### During Debugging
 
 ```
-1. Create troubleshooting/YYYY-MM-DD-issue-name.md
+0. Start from troubleshooting/TROUBLESHOOTING.md → <TECH>-TROUBLESHOOTING.md
+1. Create troubleshooting/<tech>/issue-name.md
    ├─ Tag: troubleshooting, TECHNOLOGY
    └─ Document while solving
 

@@ -8,7 +8,7 @@ tags:
   - status/learning
 created: 2025-12-26
 difficulty: 3
-time-to-master: 2h
+time-to-master: 10h
 ---
 
 # Docker Swarm Basics
