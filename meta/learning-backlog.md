@@ -6,7 +6,7 @@ tags:
   - todo
   - planned
 created: 2026-05-04
-updated: 2026-05-04
+updated: 2026-12-01
 status: active
 ---
 
@@ -86,11 +86,12 @@ status: active
 
 ---
 
-## ☸️ Kubernetes — concept référencé dans guide
+## ☸️ Kubernetes : 2 concepts à écrire
 
-> Référencé dans [[claude-guide]] comme exemple.
+> Concepts core pour le projet k8s.
 
 - [ ] [[concepts/kubernetes/k8s-controllers]] — Deployments, StatefulSets, DaemonSets
+- [ ] [[concepts/kubernetes/gitops-principles]] : GitOps = pratique (4 principes OpenGitOps), Argo CD / Flux = outils, pull vs push, drift et selfHeal
 
 **Lié à**: futur [[MOC-Kubernetes-Fundamentals]]
 
@@ -115,7 +116,7 @@ status: active
 
 ## 🗺️ MOCs futurs à créer
 
-> Référencés dans [[MOC-Docker-Production]] et [[claude-guide]].
+> Référencés dans [[MOC-Docker-Production]].
 
 - [ ] [[MOCs/MOC-Kubernetes-Fundamentals]] — Pods, Services, Ingress, StatefulSets
 - [ ] [[MOCs/MOC-CICD-Pipeline]] — GitHub Actions, GitOps avec ArgoCD
@@ -131,12 +132,12 @@ status: active
 | Concepts Docker                       | 1        |
 | Concepts Linux                        | 1        |
 | Concepts Git/CI-CD                    | 1        |
-| Concepts Kubernetes                   | 1        |
+| Concepts Kubernetes                   | 2        |
 | Concepts Tools                        | 1        |
 | Cheatsheets (extractions projets)     | 3        |
 | Troubleshooting (extractions projets) | 1        |
 | MOCs futurs                           | 2        |
-| **Total**                             | **23**   |
+| **Total**                             | **24**   |
 
 ---
 

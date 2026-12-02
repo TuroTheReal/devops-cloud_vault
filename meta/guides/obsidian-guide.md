@@ -384,17 +384,6 @@ YYYY-MM-DD: First practice
 YYYY-MM-DD: Mastery
 \`\`\`
 
-### Time Invested
-
-| Phase | Assisted | Autonomous | Total |
-|-------|----------|------------|-------|
-| Discovery | 30min | 1h | 1h30 |
-| Practice | - | 2h | 2h |
-| Debugging | - | 1h | 1h |
-| **TOTAL** | **30min (17%)** | **4h (83%)** | **4h30** |
-
-**Ratio**: 17% ✅ (target <30%)
-
 ---
 
 ## 📝 Status

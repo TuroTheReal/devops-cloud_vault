@@ -131,7 +131,7 @@ graph LR
 
 | Document | Description | Status |
 |----------|-------------|--------|
-| [[claude-guide]] | Using Claude with the vault | ✅ |
+| [[claude-guide]] | Using Claude without dependency: role split, mastery check, Game Days | ✅ |
 | [[obsidian-guide]] | Obsidian setup & usage | ✅ |
 | [[safe-production-changes]] | Rollback-first prod change discipline | ✅ |
 | [[templates-usage-guide]] | How to apply templates | ✅ |

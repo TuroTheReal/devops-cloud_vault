@@ -41,7 +41,7 @@ Always use: [meta/templates/project-template.md](../templates/project-template.m
 **Essential sections**:
 1. ✅ **What I Learned** (15 min) - 3-5 concepts max
 2. ✅ **Challenges & Solutions** (20 min) - Pitfalls experienced
-3. ✅ **Time Breakdown** (5 min) - 70/30 tracking
+3. ✅ **Mastery Audit** (5 min) - Game Days + 🟢/🟠/🔴 per component
 
 **Total time**: 45-60 min
 
@@ -109,7 +109,7 @@ Total documentation: 1h30 ✅
 - [ ] Context (objective, architecture, stack)
 - [ ] What I Learned (3-5 concepts)
 - [ ] Challenges & Solutions (2-4 max)
-- [ ] Time Breakdown (70/30 tracking)
+- [ ] Mastery Audit (Game Days + 🟢/🟠/🔴 per component)
 - [ ] Extractions TODO (concept links)
 
 **Time**: 45-60 min
