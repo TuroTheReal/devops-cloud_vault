@@ -28,7 +28,7 @@ Master the essential security practices to harden a Linux server from scratch. Y
 
 ## 📚 Learning Path
 
-### Phase 1: Linux Foundations (8h total)
+### Phase 1: Linux Foundations (14h total)
 
 **Goal**: Understand core Linux concepts required for secure system administration
 
@@ -36,7 +36,7 @@ Master the essential security practices to harden a Linux server from scratch. Y
    - **Why now**: Foundation for everything - you can't secure what you don't understand
    - **You'll learn**: File system hierarchy, permissions model, package management, and why "everything is a file" matters for security
 
-2. **[[networking-fundamentals]]** ⭐ (4h)
+2. **[[networking-fundamentals]]** ⭐ (10h)
    - **Why now**: Security requires understanding how services communicate and expose attack surfaces
    - **You'll learn**: IP addressing, ports, protocols (TCP/UDP), DNS basics, and firewall concepts
 
@@ -83,7 +83,7 @@ Master the essential security practices to harden a Linux server from scratch. Y
 ## 📊 Progress Tracking
 
 ```yaml
-Total estimated time: 18h
+Total estimated time: 24h
 Difficulty: ⭐⭐ (2/5)
 Prerequisites: None (foundational path)
 ```

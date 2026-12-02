@@ -52,11 +52,11 @@ status: active
 
 ---
 
-## 🔄 CI/CD & Git — 1 concept à écrire
+## 🔄 CI/CD & Git — done
 
 > Référencé dans [[git-github-fundamentals]] et [[git-semantic-versioning]].
 
-- [ ] [[concepts/git/ci-cd-basics]] — GitHub Actions, GitOps, pipeline build → test → deploy
+- [x] [[concepts/ci-cd/ci-cd-basics]] — GitHub Actions, GitOps, pipeline build → test → deploy
 
 **Lié à**: futur [[MOC-CICD-Pipeline]] (à créer aussi)
 
@@ -110,7 +110,7 @@ status: active
 ### From [[2024-XX-transcendence-monitoring]]
 
 - [ ] [[cheatsheets/monitoring/elk-commands]] — Queries ELK utiles
-- [ ] [[cheatsheets/monitoring/prometheus-commands]] — Queries Prometheus + API calls
+- [ ] Prometheus API calls → add to [[promql-commands]] (queries already there)
 
 ---
 
@@ -131,13 +131,13 @@ status: active
 | Concepts IaC                          | 5        |
 | Concepts Docker                       | 1        |
 | Concepts Linux                        | 1        |
-| Concepts Git/CI-CD                    | 1        |
+| Concepts Git/CI-CD                    | 0        |
 | Concepts Kubernetes                   | 2        |
 | Concepts Tools                        | 1        |
 | Cheatsheets (extractions projets)     | 3        |
 | Troubleshooting (extractions projets) | 1        |
 | MOCs futurs                           | 2        |
-| **Total**                             | **24**   |
+| **Total**                             | **23**   |
 
 ---
 
@@ -146,7 +146,7 @@ status: active
 ### Court terme (déjà partiellement traité)
 
 1. **AWS** : `aws-vpc`, `aws-s3` — utilisés tout le temps en infra cloud
-2. **CI/CD** : `ci-cd-basics` — bloquant pour avancer sur GitOps
+2. ~~**CI/CD** : `ci-cd-basics`~~ : done ([[ci-cd-basics]])
 
 ### Moyen terme
 

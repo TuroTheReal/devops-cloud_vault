@@ -219,7 +219,7 @@ cat concepts/docker/docker-why-containers.md
 - System monitoring and log analysis
 - VPS initial setup (Hetzner)
 
-**Estimated time**: 18h (see MOC)
+**Estimated time**: 24h (see MOC)
 **Projects**: [VPS Hetzner Init Setup](projects/2025-12-vps-hetzner-init-setup/2025-12-vps-hetzner-init-setup.md)
 **MOC**: [MOC-Linux-Security](MOCs/MOC-Linux-Security.md)
 

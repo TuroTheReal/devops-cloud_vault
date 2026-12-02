@@ -591,7 +591,7 @@ WHERE contains(tags, "status/learning")
 
 ### 2. **Links > Hierarchy**
 - Don't get lost in complex folder structure
-- Use [[links]] for connections
+- Use `[[links]]` for connections
 - Graph view will show natural organization
 
 ### 3. **Simple > Complex**

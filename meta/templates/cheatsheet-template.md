@@ -8,6 +8,8 @@ version: X.Y.Z
 
 # [Tool] - Cheatsheet
 
+<!-- version (optional) = tool version the commands were tested on -->
+
 **Official docs**: [URL]
 **Related concepts**: [[concept-1]], [[concept-2]]
 
@@ -15,13 +17,10 @@ version: X.Y.Z
 
 ## 📚 Table of Contents
 
-1. [Quick Start](#quick-start)
-2. [Commands by Operation](#commands-by-operation)
-3. [Debug / Inspection](#debug--inspection)
-4. [Useful One-Liners](#useful-one-liners)
-5. [Troubleshooting](#troubleshooting)
-6. [Personal Notes](#personal-notes)
-7. [Config Example](#config-example)
+1. [Quick Start](#-quick-start)
+2. [Domain 1](#-domain-1)
+3. [Domain 2](#-domain-2)
+4. [Useful One-Liners](#-useful-one-liners)
 
 ---
 
@@ -34,87 +33,27 @@ version: X.Y.Z
 # Basic usage (3-5 essential commands)
 [tool] [command1]
 [tool] [command2]
-[tool] [command3]
 ```
 
 ---
 
-## 📚 Commands by Operation
+<!-- One H2 per DOMAIN of the tool, ordered by daily use
+     (e.g. Container management, Networking, Volumes / Core workflow, State management).
+     Format: command + "# what it does". Only commands you actually used. -->
 
-### List / Get
+## 📦 [Domain 1]
+
 ```bash
-# List all
-[tool] get [resource]
-
-# With details
-[tool] get [resource] -o wide
-
-# Filter
-[tool] get [resource] -l key=value
-```
-
-### Create
-```bash
-# From file
-[tool] create -f file.yaml
-
-# Imperative
-[tool] create [resource] [name] [options]
-```
-
-### Update / Modify
-```bash
-# Apply changes
-[tool] apply -f file.yaml
-
-# Edit interactively
-[tool] edit [resource] [name]
-```
-
-### Delete
-```bash
-# By name
-[tool] delete [resource] [name]
-
-# By selector
-[tool] delete [resource] -l [label]
-
-# Force delete
-[tool] delete [resource] [name] --force
+[tool] [command]                    # what it does
+[tool] [command] --flag             # what the flag changes
 ```
 
 ---
 
-## 🔍 Debug / Inspection
+## 🌐 [Domain 2]
 
-### Logs
 ```bash
-# View logs
-[tool] logs [resource]
-
-# Follow logs
-[tool] logs [resource] -f
-
-# Last N lines
-[tool] logs [resource] --tail=100
-```
-
-### Describe / Info
-```bash
-# Full details
-[tool] describe [resource] [name]
-
-# Status
-[tool] get [resource] [name] -o wide
-```
-
-### Shell / Exec
-```bash
-# Interactive shell
-[tool] exec -it [resource] -- /bin/bash
-
-# One-shot command
-[tool] exec [resource] -- [command]
+[tool] [command]                    # what it does
 ```
 
 ---
@@ -136,24 +75,12 @@ version: X.Y.Z
 
 ## 🆘 Troubleshooting
 
-### Problem 1: [Symptom]
-```bash
-# Diagnostic
-[check command]
-
-# Fix
-[fix command]
-```
-
-### Problem 2: [Symptom]
-```bash
-# Check + Fix
-[commands]
-```
+<!-- No debug flow here: it lives in troubleshooting/<tech>/<TECH>-TROUBLESHOOTING.md -->
+**Debugging [Tool]?** Start at [[<TECH>-TROUBLESHOOTING]].
 
 ---
 
-## 💡 Personal Notes
+## 💡 Personal Notes (optional)
 
 **Mistakes made**:
 - **[Error 1]** → Fix: [Solution]
