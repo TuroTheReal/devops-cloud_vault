@@ -35,6 +35,7 @@ Also: config history (VCS/PRs), deploy history (CI/CD, Argo CD sync history).
 ```bash
 kubectl get nodes -o wide          # all Ready? right INTERNAL-IP?
 kubectl get pods -A                # anything not Running/Completed? RESTARTS climbing?
+kubectl get pods -w                # live transitions (Running → CrashLoopBackOff...), Ctrl+C to stop
 ```
 
 ## 3. Follow the request, outside → in. Stop at the first broken hop.
@@ -60,7 +61,7 @@ curl -s -H "Host: <x>" <ip> | grep <expected>                                   
 Ingress (host → svc:port) → Service (port → targetPort, selector) → Pod (labels, containerPort)
 ```
 
-**Pod status**: Pending = scheduling/volume | ImagePullBackOff = image | CrashLoopBackOff = app (`logs --previous`) | Running not Ready = probe
+**Pod status**: Pending = scheduling/volume | ImagePullBackOff = image | CrashLoopBackOff = app crash (`logs --previous`) or liveness kill (`describe`: "failed liveness probe") | Running not Ready = probe
 
 ## 4. Events
 
