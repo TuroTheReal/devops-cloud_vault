@@ -7,8 +7,8 @@ tags:
 
 <p align="center">
   <img src="https://img.shields.io/badge/Status-Active-brightgreen.svg"/>
-  <img src="https://img.shields.io/badge/Updated-2025--01-blue.svg"/>
-  <img src="https://img.shields.io/badge/Documents-7-purple.svg"/>
+  <img src="https://img.shields.io/badge/Updated-2026--12-blue.svg"/>
+  <img src="https://img.shields.io/badge/Documents-9-purple.svg"/>
 </p>
 
 <p align="center">
@@ -56,6 +56,8 @@ tags:
 ```
 MOCs/
 ├── MOC-Docker-Production.md          # Container orchestration
+├── MOC-Kubernetes-Fundamentals.md    # K8s cluster, workloads, networking, GitOps
+├── MOC-CICD-Pipeline.md              # Git workflow, pipelines, GitOps
 ├── MOC-Linux-Security.md             # System hardening
 ├── MOC-Networking-Fundamentals.md    # TCP/IP, OSI, ICMP
 ├── MOC-Monitoring-Observability.md   # Prometheus, Grafana, Loki
@@ -70,6 +72,8 @@ MOCs/
 | File | Contains |
 |------|----------|
 | `MOC-Docker-Production.md` | Container lifecycle, Swarm, Compose path |
+| `MOC-Kubernetes-Fundamentals.md` | Architecture, workloads, Services/Ingress, Argo CD path |
+| `MOC-CICD-Pipeline.md` | Git, versioning, CI/CD, GitOps path |
 | `MOC-Linux-Security.md` | SSH, UFW, Fail2ban hardening path |
 | `MOC-Networking-Fundamentals.md` | OSI, ICMP, Docker networks path |
 | `MOC-Monitoring-Observability.md` | Metrics, logs, alerting path |
@@ -111,6 +115,28 @@ graph LR
 | [[MOC-Docker-Production]] | Container lifecycle, Compose, Swarm, Traefik | ✅ |
 
 **Prerequisites**: Basic Linux
+
+---
+
+### ☸️ Kubernetes (1)
+
+**Focus**: Kubernetes from cluster to GitOps delivery
+
+| Document | Description | Status |
+|----------|-------------|--------|
+| [[MOC-Kubernetes-Fundamentals]] | K3s/K3d, Deployments, probes, Services, Ingress, Argo CD | 🚧 |
+
+**Prerequisites**: [[MOC-Docker-Production]]
+
+---
+
+### 🔁 CI/CD (1)
+
+**Focus**: From commit to production
+
+| Document | Description | Status |
+|----------|-------------|--------|
+| [[MOC-CICD-Pipeline]] | Git workflow, SemVer, CI/CD, GitOps | 🚧 |
 
 ---
 
@@ -247,9 +273,9 @@ graph LR
 
 ## 📊 Stats
 
-- **Documents**: 7
-- **Categories**: 7
-- **Last Updated**: 2026-07-21
+- **Documents**: 9
+- **Categories**: 9
+- **Last Updated**: 2026-12-03
 - **Completion**: 100%
 
 ---

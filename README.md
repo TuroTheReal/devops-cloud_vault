@@ -72,6 +72,7 @@ devops-cloud_vault/
 │   ├── cloudflare/           # Cloudflare API (Workers, routes, DNS)
 │   ├── docker/               # Docker, Compose, Swarm
 │   ├── github/               # Git & GitHub
+│   ├── kubernetes/           # kubectl, Argo CD, k3d
 │   ├── linux/                # Linux basics & security
 │   ├── loki/                 # Loki log aggregation
 │   ├── prometheus/           # Prometheus metrics
@@ -86,9 +87,10 @@ devops-cloud_vault/
 │   ├── cloudflare/           # Workers vs Pages, Custom Domain vs Route, Origin Rules, DNS (5 concepts)
 │   ├── docker/               # 11 concepts (containers, networks, swarm, backup)
 │   ├── git/                  # 2 concepts (fundamentals, semantic versioning)
+│   ├── kubernetes/           # 6 concepts (architecture, namespaces, controllers, probes, services, ingress)
 │   ├── linux/                # Security, firewall (5 concepts)
 │   ├── monitoring/           # Observability (5 concepts: Prometheus, Grafana, Loki, ELK, golden signals)
-│   ├── ci-cd/                # CI/CD basics (build/test/deploy)
+│   ├── ci-cd/                # CI/CD basics + GitOps principles (2 concepts)
 │   ├── deployment/           # release / cutover strategies (blue-green, canary)
 │   ├── networking/           # Fundamentals, OSI, ICMP + first-party edge tagging (2 concepts)
 │   ├── terraform/            # IaC provisioning, ignore_changes, drift reconcile (3 concepts)
@@ -101,10 +103,13 @@ devops-cloud_vault/
 │   ├── 2025-01-aws-terraform-ansible/   # IaC WordPress deployment on AWS
 │   ├── 2025-12-glasck-deployment/       # Docker Swarm production deployment
 │   ├── 2025-12-vps-hetzner-init-setup/  # VPS setup & hardening
-│   └── 2026-07-cloudflare-pages-to-workers-migration/  # Pages→Workers edge migration
+│   ├── 2026-07-cloudflare-pages-to-workers-migration/  # Pages→Workers edge migration
+│   └── 2026-10-iot-kubernetes-gitops/   # K3s/K3d, Ingress, Argo CD GitOps (42 IoT)
 │
 ├── 🗺️ MOCs/                   # Maps of Content (learning paths)
 │   ├── MOC-Docker-Production.md         # Container orchestration
+│   ├── MOC-Kubernetes-Fundamentals.md   # K8s cluster, workloads, networking, GitOps
+│   ├── MOC-CICD-Pipeline.md             # Git, CI/CD, GitOps
 │   ├── MOC-Linux-Security.md            # System hardening
 │   ├── MOC-Networking-Fundamentals.md   # OSI, ICMP, Docker networks
 │   ├── MOC-Monitoring-Observability.md  # Prometheus, Grafana, Loki
@@ -146,6 +151,10 @@ Then explore: concepts/docker/ + cheatsheets/docker/
 # Want to understand networking?
 Start with: MOCs/MOC-Networking-Fundamentals.md
 Then explore: concepts/networking/ + projects/2024-11-ft-ping-traceroute/
+
+# Moving from Docker to Kubernetes?
+Start with: MOCs/MOC-Kubernetes-Fundamentals.md
+Then explore: concepts/kubernetes/ + projects/2026-10-iot-kubernetes-gitops/
 
 # Setting up a VPS / Linux hardening?
 Start with: MOCs/MOC-Linux-Security.md
@@ -253,16 +262,34 @@ cat concepts/docker/docker-why-containers.md
 
 ---
 
-### 📋 Planned Paths (Not Yet Started)
+### ☸️ Path 6: Kubernetes Fundamentals
 
-**☸️ Kubernetes** (planned):
-- Pod networking, Services, Ingress
-- StatefulSets, ConfigMaps, Secrets
-- Helm charts, operators
+**Goal**: Run, expose, update and debug apps on Kubernetes, delivered by git
 
-**🔄 CI/CD & GitOps** (planned):
-- GitHub Actions
-- ArgoCD for GitOps
+**Covered**:
+- Cluster architecture (control plane, nodes, controllers, CRDs), K3s on VMs, K3d in Docker
+- Namespaces, Deployments / ReplicaSets, rolling updates, readiness / liveness probes
+- Services (selector, ports, endpoints, LoadBalancer), Traefik Ingress by host
+- GitOps with Argo CD (GitHub and self-hosted GitLab)
+
+**Estimated time**: 96h incl. ~54h planned (see MOC)
+**Projects**: [IoT Kubernetes & GitOps](projects/2026-10-iot-kubernetes-gitops/2026-10-iot-kubernetes-gitops.md)
+**MOC**: [MOC-Kubernetes-Fundamentals](MOCs/MOC-Kubernetes-Fundamentals.md)
+
+---
+
+### 🔄 Path 7: CI/CD Pipeline
+
+**Goal**: Ship every change the same safe way, from commit to production
+
+**Covered**:
+- Git workflow, PRs, semantic versioning
+- CI vs CD, pipeline stages, blocking gates
+- Push CD vs pull GitOps (Argo CD)
+
+**Estimated time**: 21h + planned (see MOC)
+**Projects**: [IoT Kubernetes & GitOps](projects/2026-10-iot-kubernetes-gitops/2026-10-iot-kubernetes-gitops.md), [Cloudflare migration](projects/2026-07-cloudflare-pages-to-workers-migration/2026-07-cloudflare-pages-to-workers-migration.md)
+**MOC**: [MOC-CICD-Pipeline](MOCs/MOC-CICD-Pipeline.md)
 
 ## Technologies Covered
 
@@ -271,6 +298,12 @@ cat concepts/docker/docker-why-containers.md
 - **Docker Compose**: Multi-container apps, healthchecks
 - **Docker Swarm**: Clustering, overlay networks, rolling updates, secrets
 - **Best Practices**: Security, optimization, multi-stage builds
+
+### ☸️ Kubernetes (started)
+- **Clusters**: K3s (VMs), K3d (Docker), control plane / nodes, CRDs
+- **Workloads**: Deployments, ReplicaSets, rolling updates, probes
+- **Networking**: Services, endpoints, Traefik Ingress, nip.io
+- **GitOps**: Argo CD, automated / prune / selfHeal
 
 ### 🌐 Networking
 - **Fundamentals**: TCP/IP, DNS, ports, firewalls
@@ -322,8 +355,8 @@ cat concepts/docker/docker-why-containers.md
 - **Templates**: Reusable documentation patterns
 
 ### 📋 Planned (Not Yet Started)
-- ☸️ **Kubernetes**: Pod networking, Services, Ingress (planned)
-- 🔄 **CI/CD**: GitHub Actions, GitOps (planned)
+- ☸️ **Kubernetes**: Helm, RBAC, NetworkPolicies, StatefulSets (planned)
+- 🔄 **CI/CD**: GitHub Actions pipelines (planned)
 - 📊 **Advanced Observability**: Grafana dashboards, distributed tracing (planned)
 
 ## How to Use This Vault
@@ -421,19 +454,19 @@ This vault will support preparation for:
 
 ## Coming Next
 
-- [ ] Create Kubernetes learning path MOC
+- [x] Create Kubernetes learning path MOC
 - [ ] Start AWS VPC networking concepts
 - [ ] Add CI/CD concepts (GitHub Actions)
 
 ## Statistics
 
-- **Total Documents**: 82 active documents (excluding meta/templates)
-- **Cheatsheets**: 14 files across 11 folders (ansible, aws, cloudflare, docker × 3, github, linux × 2, loki, prometheus, taskfile, terraform, traefik)
-- **Concepts**: 42 files across 14 folders (ansible, aws, ci-cd, cloud × 2, cloudflare × 5, deployment, docker × 11, git, linux, monitoring, networking × 2, terraform × 3, terramate, traefik)
-- **Projects**: 6 real-world learning reports (~340h documented)
-- **MOCs**: 7 learning paths (Docker, Linux Security, Networking, Cloud AWS, IaC, Monitoring, Cloudflare Edge)
+- **Total Documents**: 93 active documents (excluding meta/templates)
+- **Cheatsheets**: 15 files across 12 folders (ansible, aws, cloudflare, docker × 3, github, kubernetes, linux × 2, loki, prometheus, taskfile, terraform, traefik)
+- **Concepts**: 49 files across 15 folders (ansible, aws, ci-cd × 2, cloud × 2, cloudflare × 5, deployment, docker × 11, git, kubernetes × 6, linux, monitoring, networking × 2, terraform × 3, terramate, traefik)
+- **Projects**: 7 real-world learning reports (~340h documented)
+- **MOCs**: 9 learning paths (Docker, Kubernetes, CI/CD, Linux Security, Networking, Cloud AWS, IaC, Monitoring, Cloudflare Edge)
 - **Troubleshooting**: 7 entries (kubernetes × 2, docker × 3, monitoring × 1, cloudflare × 1)
-- **Last Updated**: 2026-12-02
+- **Last Updated**: 2026-12-03
 
 ## Resources
 

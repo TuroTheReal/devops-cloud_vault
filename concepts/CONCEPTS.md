@@ -7,8 +7,8 @@ tags:
 
 <p align="center">
   <img src="https://img.shields.io/badge/Status-Active-brightgreen.svg"/>
-  <img src="https://img.shields.io/badge/Updated-2025--01-blue.svg"/>
-  <img src="https://img.shields.io/badge/Documents-42-purple.svg"/>
+  <img src="https://img.shields.io/badge/Updated-2026--12-blue.svg"/>
+  <img src="https://img.shields.io/badge/Documents-49-purple.svg"/>
 </p>
 
 <p align="center">
@@ -55,6 +55,7 @@ tags:
 ```
 concepts/
 ├── docker/           # 11 concepts
+├── kubernetes/       # 6 concepts
 ├── cloudflare/       # 5 concepts
 ├── cloud/            # 2 concepts
 ├── linux/            # 5 concepts
@@ -67,7 +68,7 @@ concepts/
 ├── ansible/          # 1 concept
 ├── traefik/          # 1 concept
 ├── deployment/       # 1 concept
-├── ci-cd/            # 1 concept
+├── ci-cd/            # 2 concepts
 └── README.md
 ```
 
@@ -76,6 +77,7 @@ concepts/
 | Folder | Contains |
 |--------|----------|
 | `docker/` | Containerization, Swarm, Compose |
+| `kubernetes/` | Architecture, workloads, Services, Ingress |
 | `linux/` | Security, SSH, Firewall, Systemd |
 | `monitoring/` | Prometheus, Grafana, Loki, ELK |
 | `git/` | Fundamentals, Semantic versioning |
@@ -125,6 +127,23 @@ graph LR
 | [[docker-backup-strategies]] | Backup strategies | ✅ |
 
 **Prerequisites**: Basic Linux
+
+---
+
+### ☸️ Kubernetes (6)
+
+**Focus**: Cluster, workloads, networking
+
+| Document | Description | Status |
+|----------|-------------|--------|
+| [[k8s-architecture]] | Control plane, nodes, CRDs, K3s/K3d | 🚧 |
+| [[k8s-namespaces]] | Logical folders, DNS, scope | 🚧 |
+| [[k8s-controllers]] | Deployment, ReplicaSet, rollouts | 🚧 |
+| [[k8s-probes]] | Readiness, liveness, CrashLoopBackOff | 🚧 |
+| [[k8s-services]] | Selector, ports, endpoints, types | 🚧 |
+| [[k8s-ingress]] | Host routing, Traefik, 404/502/503 | 🚧 |
+
+**Prerequisites**: [[MOC-Docker-Production]]
 
 ---
 
@@ -248,13 +267,14 @@ graph LR
 
 ---
 
-### 🔁 CI/CD (1)
+### 🔁 CI/CD (2)
 
 **Focus**: Build/test/deploy automation
 
 | Document | Description | Status |
 |----------|-------------|--------|
 | [[ci-cd-basics]] | CI vs CD, pipeline stages, gates | 🚧 |
+| [[gitops-principles]] | Pull vs push, Argo CD, prune/selfHeal | 🚧 |
 
 ---
 
@@ -330,9 +350,9 @@ graph LR
 
 ## 📊 Stats
 
-- **Documents**: 42
-- **Categories**: 14
-- **Last Updated**: 2026-07-22
+- **Documents**: 49
+- **Categories**: 15
+- **Last Updated**: 2026-12-03
 - **Completion**: 100%
 
 ---

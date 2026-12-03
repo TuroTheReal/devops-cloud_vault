@@ -6,6 +6,7 @@ tags:
   - automation
   - status/learning
 created: 2026-07-22
+updated: 2026-12-03
 difficulty: 2
 time-to-learn: 5h
 ---
@@ -13,7 +14,7 @@ time-to-learn: 5h
 # CI/CD Basics
 
 **Prerequisites**: [[git-github-fundamentals]]
-**Related to**: [[deployment-strategies]], [[2026-07-cloudflare-pages-to-workers-migration]]
+**Related to**: [[gitops-principles]], [[deployment-strategies]], [[2026-07-cloudflare-pages-to-workers-migration]]
 
 ---
 
@@ -60,11 +61,16 @@ CI answers "is this change safe to integrate?"; CD answers "how does a safe chan
 
 **Facts**: automated checks that must pass to proceed (tests, linters, security scanners). A gate turns "we should check X" into "X is enforced".
 
+### 4. Push CD vs pull (GitOps)
+
+**Facts**: classic CD = the pipeline **pushes** to the target (it holds the credentials). GitOps = an agent **in** the cluster **pulls** git and reconciles (Argo CD, Flux). → [[gitops-principles]]
+
 ---
 
 ## 💻 Where I've used it (3 real cases)
 
 - **Cloudflare migration**: the new platform ships through CI via a `workers deploy` / `promote` command, so teams deploy reliably without hand-rolled steps. → [[2026-07-cloudflare-pages-to-workers-migration]]
+- **IoT (42)**: CD by GitOps: Argo CD pulls the app repo (GitHub, then a GitLab inside the cluster) and rolls v1 → v2 on `git push`, no pipeline needed. → [[2026-10-iot-kubernetes-gitops]]
 - **This vault**: a small CI (pre-commit / lint) keeps notes consistent.
 - **repo-analyzer** (a personal DevSecOps CI gate over Trivy / Checkov / gitleaks / grype / hadolint): mostly AI-generated, so I treat it less as something I built and more as how I **discovered the DevSecOps scope** — running security scanners as blocking, **cloud-agnostic** CI gates. My value there was understanding and testing the concepts.
 
@@ -120,12 +126,12 @@ jobs:
 
 ```yaml
 Total time: ~5h (learning) + hands-on
-Used in: [[2026-07-cloudflare-pages-to-workers-migration]]
+Used in: [[2026-07-cloudflare-pages-to-workers-migration]], [[2026-10-iot-kubernetes-gitops]]
 ```
 
 **Sources**: GitHub Actions / CircleCI docs; general CI/CD practice.
 
 ---
 
-**Last update**: 2026-07-22
+**Last update**: 2026-12-03
 **Next review**: 2026-08-22
