@@ -21,17 +21,17 @@ time-to-learn: 5h
 
 ## 🎯 TL;DR (30 seconds)
 
-An Ingress is a **routing table for HTTP**: "Host app1.com → Service app1 port 80". It does nothing by itself: an **Ingress controller** (Traefik, embedded in K3s) reads it and routes. One IP, many sites, chosen by the `Host` header.
+An Ingress is a **sorting table for HTTP**: "Host site-a.com → Service site-a port 80". It does nothing by itself: an **Ingress controller** (Traefik, embedded in K3s) reads it and routes. One IP, many sites, chosen by the `Host` header.
 
-**Analogy**: the maître d' at the door reads the name on the reservation (Host) and sends the guest to the right room (Service).
+**Analogy**: the maître d'hôtel (head waiter) at the restaurant door reads the name on the reservation (Host) and sends the guest to the right room (Service). No reservation = the default room.
 
 ---
 
 ## 🤔 When to Use?
 
 ### ✅ Good for
-1. **Several HTTP apps on one IP/port 80**, by host or path (P2: app1.com, app2.com, default app3).
-2. **Friendly names without DNS setup** with nip.io (`gitlab.192.168.57.10.nip.io`).
+1. **Several HTTP apps on one IP/port 80**, by host or path (site-a.com, site-b.com, a default site).
+2. **Friendly names without DNS setup** with nip.io (`gitlab.<ip>.nip.io` resolves to `<ip>`).
 
 ### ❌ Bad for
 - **Non-HTTP traffic** (TCP/UDP) → Service LoadBalancer/NodePort
@@ -64,7 +64,7 @@ Debug outside → in and stop at the first broken hop. The Ingress backend point
 ### 3. Default rule hides failures
 
 **My understanding**:
-A rule without `host` catches everything else (app3 in P2). A typo in a host then answers **200 with the wrong app**. Check the **content**, not only the code.
+A rule without `host` catches everything else . A typo in a host then answers **200 with the wrong app**. Check the **content**, not only the code.
 
 ---
 
@@ -74,17 +74,17 @@ A rule without `host` catches everything else (app3 in P2). A typo in a host the
 apiVersion: networking.k8s.io/v1
 kind: Ingress
 metadata:
-  name: ingress-p2
+  name: sites
 spec:
   rules:
-  - host: app1.com
+  - host: site-a.com
     http:
       paths:
       - path: /
         pathType: Prefix
         backend:
           service:
-            name: app1
+            name: site-a
             port:
               number: 80     # the Service "port:", not targetPort
   - http:                    # no host = default
@@ -93,14 +93,14 @@ spec:
         pathType: Prefix
         backend:
           service:
-            name: app3
+            name: default-site
             port:
               number: 80
 ```
 
 ```bash
-curl -H "Host: app1.com" 192.168.56.110            # test a host without DNS
-curl -s -H "Host: app1.com" 192.168.56.110 | grep app1   # who answered?
+curl -H "Host: site-a.com" <node-ip>                   # test a host without DNS
+curl -s -H "Host: site-a.com" <node-ip> | grep site-a   # who answered?
 kubectl logs -n kube-system deploy/traefik          # a rule is ignored? the controller says why
 ```
 
@@ -135,9 +135,9 @@ kubectl logs -n kube-system deploy/traefik          # a rule is ignored? the con
 </details>
 
 <details>
-<summary><strong>Q3:</strong> Why nip.io instead of /etc/hosts in IoT?</summary>
+<summary><strong>Q3:</strong> Why nip.io instead of /etc/hosts?</summary>
 
-**Answer**: Public wildcard DNS (`x.192.168.57.10.nip.io` → that IP): no root needed on the 42 PC, nothing to configure per machine.
+**Answer**: Public wildcard DNS (`x.<ip>.nip.io` → `<ip>`): no root needed, nothing to configure on each machine.
 </details>
 
 ---

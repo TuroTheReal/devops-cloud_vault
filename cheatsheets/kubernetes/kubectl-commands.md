@@ -89,7 +89,7 @@ kubectl scale deploy/<name> --replicas=3 # reverted by Argo selfHeal: change git
 kubectl logs <pod> --previous            # logs of the crashed container
 kubectl logs -n kube-system deploy/traefik   # a controller's logs
 kubectl exec -it <pod> -- sh             # shell inside a container
-kubectl exec -n gitlab deploy/gitlab -- grep 'Password:' /etc/gitlab/initial_root_password
+kubectl exec -n <ns> deploy/<name> -- cat <file>   # one command in a Deployment's pod
 ```
 
 ---
@@ -101,7 +101,7 @@ kubectl get svc -n <ns>                  # type, ClusterIP, EXTERNAL-IP, ports
 kubectl get endpoints <svc>              # Ready pod IP:port behind a Service
 kubectl get ingress -A                   # hosts → services
 kubectl port-forward svc/<svc> -n <ns> <local>:<svc-port> --address 0.0.0.0   # reach a ClusterIP Service
-curl -H "Host: app1.com" <ip>            # test an Ingress host without DNS
+curl -H "Host: site-a.com" <ip>          # test an Ingress host without DNS
 ```
 
 ---

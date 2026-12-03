@@ -23,7 +23,7 @@ time-to-learn: 8h
 
 GitOps = **git is the single source of truth** for the desired state, and an **agent inside the cluster pulls** it and reconciles reality with it, in a loop. GitOps is the practice; Argo CD and Flux are tools. You deploy with `git push`, never with `kubectl apply` by hand.
 
-**Analogy**: the recipe book (git) says what must be on the counter. A kitchen porter (Argo CD) checks the counter every few minutes against the book and fixes any gap. Nobody rearranges the counter by hand: you edit the book.
+**Analogy**: a magic notebook (git) lists what must be in the room (the cluster). A robot (Argo CD) compares the room with the notebook all the time and fixes any gap. You never tidy the room by hand: you edit the notebook (`git push`), the robot does the rest.
 
 ---
 
@@ -83,7 +83,7 @@ Status: **Sync** (Synced / OutOfSync / Unknown = can't compare) and **Health** (
 ## 💻 Minimal Example
 
 ### Context
-IoT P3: Argo CD deploys the app repo into `dev`, v1 → v2 by a `git push`.
+Argo CD deploys an app repo into `dev`; v1 → v2 by a `git push`.
 
 ### Code
 ```yaml
@@ -95,7 +95,7 @@ metadata:
 spec:
   project: default
   source:
-    repoURL: https://github.com/TuroTheReal/artberna-Kubernetes-GitOps_platform.git
+    repoURL: https://github.com/<user>/<app-repo>.git
     targetRevision: main
     path: .                  # manifests at the repo root
   destination:

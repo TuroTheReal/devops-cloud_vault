@@ -20,9 +20,9 @@ time-to-learn: 3h
 
 ## 🎯 TL;DR (30 seconds)
 
-A namespace is a **folder inside the cluster** to group objects (`argocd`, `dev`, `gitlab`). Same nodes, same network: it's a logical cut (names, permissions, quotas), not a physical one. Without `-n`, kubectl looks in `default`.
+A namespace is a **folder inside the cluster** to group objects (`argocd`, `dev`, `monitoring`...). Same nodes, same network: it's a logical cut (names, permissions, quotas), not a physical one. Without `-n`, kubectl looks in `default`.
 
-**Analogy**: the cluster is the building, a namespace is a labeled shelf. Two shelves can hold a jar with the same name; both shelves stand in the same room.
+**Analogy**: the cluster is the building (the real machines), a namespace is a folder to put objects away. Same building for every folder: a pod of `dev` can run on the same node as a pod of `argocd`.
 
 ---
 
@@ -43,7 +43,7 @@ A namespace is a **folder inside the cluster** to group objects (`argocd`, `dev`
 ### 1. What a namespace does (and doesn't)
 
 **My understanding**:
-It scopes **names** (two `app` Services in two namespaces = OK), **RBAC**, **quotas**, **bulk delete**, and **DNS**: a Service is reachable at `<svc>.<ns>.svc` (e.g. `gitlab.gitlab.svc`). It does **not** isolate the network, and it does not choose the node.
+It scopes **names** (two `app` Services in two namespaces = OK), **RBAC**, **quotas**, **bulk delete**, and **DNS**: a Service is reachable at `<svc>.<ns>.svc` (e.g. `db.backend.svc`). It does **not** isolate the network, and it does not choose the node.
 
 **Mental model**: namespace = logical cut (which shelf), node = physical cut (which machine). Independent.
 
@@ -69,7 +69,7 @@ A one-line namespace change in a PR = delete + create, not a move.
 ## 💻 Minimal Example
 
 ### Context
-IoT P3: Argo CD in `argocd`, the app in `dev`, created idempotently by the install script.
+A tool and an app in separate namespaces, created idempotently (safe to re-run).
 
 ### Code
 ```bash
@@ -117,9 +117,9 @@ kubectl get application app -n argocd   # the Application lives in argocd, not i
 </details>
 
 <details>
-<summary><strong>Q2:</strong> How does a pod in `argocd` reach the GitLab Service in namespace `gitlab`?</summary>
+<summary><strong>Q2:</strong> How does a pod in `argocd` reach the Service `git` in namespace `tools`?</summary>
 
-**Answer**: Internal DNS `gitlab.gitlab.svc` (`<svc>.<ns>.svc`). Namespaces don't block it.
+**Answer**: Internal DNS `git.tools.svc` (`<svc>.<ns>.svc`). Namespaces don't block it.
 </details>
 
 <details>

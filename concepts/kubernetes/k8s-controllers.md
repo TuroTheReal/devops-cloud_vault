@@ -23,7 +23,7 @@ time-to-learn: 8h
 
 You don't create pods, you create a **Deployment** ("I want 3 copies of this image"). It creates one **ReplicaSet per version**, and each ReplicaSet keeps its pod count. Changing the image = a new ReplicaSet + a rolling update from the old one to the new one.
 
-**Analogy**: the Deployment is the recipe card with "3 portions"; each ReplicaSet is one batch made from one version of the recipe; pods are the portions.
+**Analogy**: the Deployment's `template` is the **mold** for each pod; `replicas` says how many to make. Change the mold = a new batch (ReplicaSet) replaces the old one, piece by piece.
 
 ---
 
@@ -31,7 +31,7 @@ You don't create pods, you create a **Deployment** ("I want 3 copies of this ima
 
 ### ✅ Good for
 1. **Stateless apps** (web, API): Deployment + RollingUpdate.
-2. **A single-volume app that can't run twice** (GitLab in the bonus): Deployment with `strategy: Recreate`.
+2. **A single-volume app that can't run twice** (e.g. a self-hosted GitLab on one volume): Deployment with `strategy: Recreate`.
 
 ### ❌ Bad for
 - **Databases / stable identity per pod** → StatefulSet (planned)
@@ -64,7 +64,7 @@ Labels also link pods to Services ([[k8s-services]]): a label typo breaks both.
 
 **My understanding**:
 - **RollingUpdate** (default): start a new pod, wait for it to be **Ready** (readiness), remove an old one, repeat. A new version that never becomes Ready blocks the rollout and the old pods keep serving.
-- **Recreate**: kill all old pods first, then start new ones. Downtime, but never two pods on the same volume (GitLab + one PVC).
+- **Recreate**: kill all old pods first, then start new ones. Downtime, but never two pods on the same volume (one app + one PVC).
 - `minReadySeconds`: a new pod must stay Ready X seconds before it counts.
 
 ---
@@ -72,36 +72,36 @@ Labels also link pods to Services ([[k8s-services]]): a label typo breaks both.
 ## 💻 Minimal Example
 
 ### Context
-IoT P2: app2 with 3 replicas behind a Service.
+A stateless web app with 3 replicas.
 
 ### Code
 ```yaml
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: app2
+  name: web
 spec:
   replicas: 3
   selector:
     matchLabels:
-      app: app2              # which pods are mine (immutable)
+      app: web               # which pods are mine (immutable)
   template:                  # the mold for each pod
     metadata:
       labels:
-        app: app2            # must equal matchLabels
+        app: web             # must equal matchLabels
     spec:
       containers:
-      - name: hellok8s
-        image: paulbouwer/hello-kubernetes:1.11
+      - name: web
+        image: nginx:1.27
         ports:
         - containerPort: 8080
 ```
 
 ```bash
-kubectl rollout status deploy/app2     # stuck = new pods never Ready
-kubectl rollout history deploy/app2    # revisions
+kubectl rollout status deploy/web     # stuck = new pods never Ready
+kubectl rollout history deploy/web    # revisions
 kubectl get rs -o wide                 # one RS per version: image + READY
-kubectl rollout undo deploy/app2       # back to the previous RS (mitigation)
+kubectl rollout undo deploy/web       # back to the previous RS (mitigation)
 ```
 
 ---
@@ -137,9 +137,9 @@ kubectl rollout undo deploy/app2       # back to the previous RS (mitigation)
 </details>
 
 <details>
-<summary><strong>Q2:</strong> Why Recreate for GitLab in the bonus?</summary>
+<summary><strong>Q2:</strong> Why Recreate for an app that owns a single volume?</summary>
 
-**Answer**: One PVC (ReadWriteOnce) for one GitLab: RollingUpdate would start a second pod on the same volume while the old one still holds it.
+**Answer**: One PVC (ReadWriteOnce) for one pod: RollingUpdate would start a second pod on the same volume while the old one still holds it.
 </details>
 
 <details>

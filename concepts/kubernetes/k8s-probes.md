@@ -32,7 +32,7 @@ A probe is a check the **kubelet** runs on a schedule (HTTP request, TCP connect
 ## 🤔 When to Use?
 
 ### ✅ Good for
-1. **Readiness**: apps that take time to boot (GitLab: `/users/sign_in` on port 80), so no traffic hits them too early.
+1. **Readiness**: apps that take time to boot (e.g. GitLab: ready only when `/users/sign_in` answers), so no traffic hits them too early.
 2. **Liveness**: apps that can hang without crashing (deadlock), so K8s restarts them.
 
 ### ❌ Bad for
@@ -72,7 +72,7 @@ After each crash, K8s waits longer before restarting (10s, 20s, 40s... up to 5 m
 ## 💻 Minimal Example
 
 ### Context
-IoT P2 app2 (listens on 8080).
+An HTTP app listening on 8080.
 
 ### Code
 ```yaml

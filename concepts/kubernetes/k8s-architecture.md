@@ -23,15 +23,15 @@ time-to-learn: 6h
 
 A cluster = a **control plane** (the brain: API server, scheduler, controllers, etcd) + **nodes** (machines that run pods). You never talk to nodes: you send a desired state to the API (`kubectl apply`), and controllers make reality match it. K3s = a light K8s in one binary; K3d = K3s run inside Docker containers.
 
-**Analogy**: a restaurant. The control plane is the head chef who reads orders and assigns work, nodes are the kitchen stations, pods are the cooks. You hand an order to the head chef, never to a cook.
+**Analogy**: cluster = the whole company, node = an office (a machine), pod = a workstation with its own address, container = the employee doing the work. Kubernetes decides, containerd executes; kubectl is the remote control.
 
 ---
 
 ## 🤔 When to Use?
 
 ### ✅ Good for
-1. **K3s on VMs/servers**: real multi-node cluster with real networking (P1/P2 style, edge, homelab).
-2. **K3d**: disposable local or CI cluster in seconds (P3 style), one command to create, one to delete.
+1. **K3s on VMs/servers**: real multi-node cluster with real networking (edge, homelab, on-prem).
+2. **K3d**: disposable local or CI cluster in seconds one command to create, one to delete.
 
 ### ❌ Bad for
 - **A single container on one host** → plain Docker or Compose ([[docker-compose-basics]])
@@ -71,7 +71,7 @@ An object that "does nothing" = its controller is down, or refuses it. Its `desc
 ### 3. K3d = nodes are containers, ports go through the serverlb
 
 **My understanding**:
-`k3d cluster create iot` creates Docker containers: `k3d-iot-server-0` (the node) and `k3d-iot-serverlb` (an nginx in front). Agents only with `--agents N`; `--servers 3` = HA control plane (odd number). `-p "HOST:CONTAINER@NODEFILTER"` always publishes through the serverlb; the nodefilter (`@loadbalancer`, `@server:0`, `@agent:*`) only chooses which nodes it forwards to.
+`k3d cluster create <name>` creates Docker containers: `k3d-<name>-server-0` (the node) and `k3d-<name>-serverlb` (an nginx in front). Agents only with `--agents N`; `--servers 3` = HA control plane (odd number). `-p "HOST:CONTAINER@NODEFILTER"` always publishes through the serverlb; the nodefilter (`@loadbalancer`, `@server:0`, `@agent:*`) only chooses which nodes it forwards to.
 
 **Why important**:
 Two doors are needed: `-p 8888:8888` (VM → cluster) AND a Service that listens on 8888 inside (cluster → app). One without the other = no answer.
@@ -81,17 +81,17 @@ Two doors are needed: `-p 8888:8888` (VM → cluster) AND a Service that listens
 ## 💻 Minimal Example
 
 ### Context
-IoT P3: a disposable cluster in a VM, port 8888 reachable from the VM.
+A disposable local cluster with one port reachable from the host.
 
 ### Code
 ```bash
-k3d cluster create iot -p "8888:8888@loadbalancer"   # serverlb publishes 8888 on the VM
-docker ps --format '{{.Names}}'                      # k3d-iot-server-0, k3d-iot-serverlb
+k3d cluster create demo -p "8888:8888@loadbalancer"  # serverlb publishes 8888 on the host
+docker ps --format '{{.Names}}'                      # k3d-demo-server-0, k3d-demo-serverlb
 kubectl get nodes -o wide                            # 1 node, Ready, control-plane
-kubectl get crd | grep argoproj                      # kinds added by Argo CD
+kubectl get crd | grep argoproj                      # kinds added by tools (e.g. Argo CD)
 ```
 
-P1 equivalent (K3s on 2 VMs, real network): `INSTALL_K3S_EXEC="server --node-ip=192.168.56.110 --flannel-iface=eth1"` on the server, agent joins with the token from `/var/lib/rancher/k3s/server/node-token`.
+K3s on VMs (real network): `INSTALL_K3S_EXEC="server --node-ip=<private-ip> --flannel-iface=eth1"` on the server; agents join with the token from `/var/lib/rancher/k3s/server/node-token`.
 
 **Output**: a cluster that answers `kubectl`, with Traefik and klipper (svclb) already embedded by K3s.
 
