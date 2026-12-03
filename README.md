@@ -112,7 +112,7 @@ devops-cloud_vault/
 │   ├── MOC-Infrastructure-as-Code.md    # Terraform & Ansible
 │   └── MOC-Cloudflare-Edge.md           # Workers, DNS, Origin Rules, cutover
 │
-├── 🔧 troubleshooting/       # Debug guides (6 entries, one UPPERCASE entry file per tech)
+├── 🔧 troubleshooting/       # Debug guides (7 entries, one UPPERCASE entry file per tech)
 │   ├── kubernetes/           # K8s entry file (start here)
 │   ├── docker/               # Docker issues & resolutions
 │   ├── monitoring/           # Observability debug notes
@@ -427,12 +427,12 @@ This vault will support preparation for:
 
 ## Statistics
 
-- **Total Documents**: 81 active documents (excluding meta/templates)
+- **Total Documents**: 82 active documents (excluding meta/templates)
 - **Cheatsheets**: 14 files across 11 folders (ansible, aws, cloudflare, docker × 3, github, linux × 2, loki, prometheus, taskfile, terraform, traefik)
 - **Concepts**: 42 files across 14 folders (ansible, aws, ci-cd, cloud × 2, cloudflare × 5, deployment, docker × 11, git, linux, monitoring, networking × 2, terraform × 3, terramate, traefik)
 - **Projects**: 6 real-world learning reports (~340h documented)
 - **MOCs**: 7 learning paths (Docker, Linux Security, Networking, Cloud AWS, IaC, Monitoring, Cloudflare Edge)
-- **Troubleshooting**: 6 entries (kubernetes × 1, docker × 3, monitoring × 1, cloudflare × 1)
+- **Troubleshooting**: 7 entries (kubernetes × 2, docker × 3, monitoring × 1, cloudflare × 1)
 - **Last Updated**: 2026-12-02
 
 ## Resources
