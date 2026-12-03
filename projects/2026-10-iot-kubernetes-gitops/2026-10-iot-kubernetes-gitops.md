@@ -9,7 +9,7 @@ tags:
   - vagrant
   - 2026-10
 started: 2026-10-01
-duration: TBD
+duration: ~40h
 status: completed
 ---
 

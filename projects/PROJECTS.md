@@ -148,7 +148,7 @@ cp meta/templates/project.md projects/YYYY-MM-project-name/YYYY-MM-project-name.
 
 | Document | Description | Duration | Status |
 |----------|-------------|----------|--------|
-| [[2026-10-iot-kubernetes-gitops]] | K3s/K3d, Traefik Ingress, Argo CD, GitLab in cluster | TBD | ✅ |
+| [[2026-10-iot-kubernetes-gitops]] | K3s/K3d, Traefik Ingress, Argo CD, GitLab in cluster | ~40h | ✅ |
 
 ---
 
