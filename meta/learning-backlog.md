@@ -121,8 +121,8 @@ status: active
 
 > Référencés dans [[MOC-Docker-Production]].
 
-- [x] [[MOCs/MOC-Kubernetes-Fundamentals]] — Pods, Services, Ingress, StatefulSets
-- [x] [[MOCs/MOC-CICD-Pipeline]] — GitHub Actions, GitOps avec ArgoCD
+- [x] [[MOCs/MOC-Kubernetes-Fundamentals]] : Pods, Services, Ingress, StatefulSets
+- [x] [[MOCs/MOC-CICD-Pipeline]] : GitHub Actions, GitOps avec ArgoCD
 
 ---
 
