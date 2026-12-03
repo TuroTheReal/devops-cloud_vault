@@ -8,7 +8,7 @@ tags:
 <p align="center">
   <img src="https://img.shields.io/badge/Status-Active-brightgreen.svg"/>
   <img src="https://img.shields.io/badge/Updated-2026--12-blue.svg"/>
-  <img src="https://img.shields.io/badge/Documents-6-purple.svg"/>
+  <img src="https://img.shields.io/badge/Documents-7-purple.svg"/>
 </p>
 
 <p align="center">
@@ -88,7 +88,8 @@ Sources: Google SRE book, *Managing Incidents* and *Postmortem Culture* (sre.goo
 troubleshooting/
 ├── TROUBLESHOOTING.md                      # this file: general flow + router
 ├── kubernetes/
-│   └── KUBERNETES-TROUBLESHOOTING.md       # entry: where to start on K8s
+│   ├── KUBERNETES-TROUBLESHOOTING.md       # entry: where to start on K8s
+│   └── service-selector-extra-pods.md
 ├── docker/
 │   ├── DOCKER-TROUBLESHOOTING.md           # entry: where to start on Docker
 │   ├── restart-config-not-applied.md
@@ -114,13 +115,14 @@ troubleshooting/
 
 ## 📂 Categories
 
-### ☸️ Kubernetes (1)
+### ☸️ Kubernetes (2)
 
 **Focus**: Cluster health, workloads, Service/Ingress routing
 
 | Document | Description | Status |
 |----------|-------------|--------|
 | [[KUBERNETES-TROUBLESHOOTING]] | Entry: commands for each step of the general flow | ✅ |
+| [[service-selector-extra-pods]] | Intermittent 502: Service selector catches extra pods | ✅ |
 
 **Quick Diagnostic**:
 ```bash
@@ -282,7 +284,7 @@ Each incident guide follows [[troubleshooting-template]]:
 
 ## 📊 Stats
 
-- **Documents**: 6
+- **Documents**: 7
 - **Categories**: 4
 - **Last Updated**: 2026-12-02
 - **Completion**: 10%

@@ -5,7 +5,7 @@ tags:
   - incident-response
   - index
 created: 2026-12-02
-updated: 2026-12-02
+updated: 2026-12-03
 ---
 
 # Kubernetes Troubleshooting - Start Here
@@ -21,6 +21,8 @@ updated: 2026-12-02
 
 ```bash
 kubectl rollout history deploy/<name>                           # deployment revisions
+kubectl rollout status deploy/<name>                            # stuck? new pods never Ready = old version still served
+kubectl get rs -o wide                                          # one ReplicaSet per version: image + READY of each
 kubectl get rs,pods -A --sort-by=.metadata.creationTimestamp    # newest last = recent deploy/restart
 kubectl get <kind> <name> -o yaml --show-managed-fields         # who modified it (kubectl, argocd...) and when
 kubectl apply -f <dir>                                          # if you deploy: configured = changed, unchanged = same
@@ -38,11 +40,20 @@ kubectl get pods -A                # anything not Running/Completed? RESTARTS cl
 ## 3. Follow the request, outside → in. Stop at the first broken hop.
 
 ```bash
-curl -v -H "Host: <x>" <ip>        # refused/timeout = network/proxy | 404 = no rule | 502/503 = no healthy backend
+curl -v -H "Host: <x>" <ip>        # refused/timeout = network/proxy | 404 = no rule | 502 = backend refuses (wrong port, app down) | 503 = no backend (selector, not Ready, replicas 0)
 kubectl get ingress                # host, service, port as expected?
-kubectl get endpoints <svc>        # empty = selector/labels mismatch or pod not Ready (count = replicas?)
+kubectl get endpoints <svc>        # empty = selector/labels or pod not Ready | count = replicas? | IP:port listed = port must match the app's port
+kubectl get pods --show-labels     # endpoints ≠ replicas: who else matches the Service selector?
 kubectl describe pod <pod>         # Events: where does Scheduled→Pulled→Started stop?
-kubectl logs <pod> [--previous]    # what the app says
+kubectl logs <pod> [--previous]    # what the app says (empty if never Started → read events)
+kubectl logs -n kube-system deploy/traefik   # an object 'does nothing' (rule ignored)? its controller says why
+```
+
+**Verify by measuring, not by eye:**
+
+```bash
+for i in $(seq 20); do curl -s -o /dev/null -w "%{http_code}\n" -H "Host: <x>" <ip>; done | sort | uniq -c   # intermittent? quantify first
+curl -s -H "Host: <x>" <ip> | grep <expected>                                                          # 200 ≠ OK: who answered? (a default route also says 200)
 ```
 
 ```
@@ -72,4 +83,4 @@ Fix in git, not with `kubectl edit` only (drift; Argo CD selfHeal reverts it).
 
 ## Specific incidents
 
-_None yet._
+- [[service-selector-extra-pods]] - Intermittent 502: the Service selector also catches another workload's pods
