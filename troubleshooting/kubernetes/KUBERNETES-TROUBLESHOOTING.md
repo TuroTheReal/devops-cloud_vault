@@ -13,7 +13,7 @@ updated: 2026-12-03
 > Where to start debugging Kubernetes when you have no clue yet.
 > Step numbers = the general flow in [[TROUBLESHOOTING]]. Specific incidents live next to this file.
 
-**Related**: [[MOC-Kubernetes-Fundamentals]]
+**Related**: [[MOC-Kubernetes-Fundamentals]] · [[kubectl-commands]]
 
 ---
 
@@ -26,6 +26,7 @@ kubectl get rs -o wide                                          # one ReplicaSet
 kubectl get rs,pods -A --sort-by=.metadata.creationTimestamp    # newest last = recent deploy/restart
 kubectl get <kind> <name> -o yaml --show-managed-fields         # who modified it (kubectl, argocd...) and when
 kubectl apply -f <dir>                                          # if you deploy: configured = changed, unchanged = same
+kubectl get applications -A                                     # GitOps: Synced/Healthy? Unknown = can't read git, OutOfSync/Missing = can't apply
 ```
 
 Also: config history (VCS/PRs), deploy history (CI/CD, Argo CD sync history).
@@ -48,6 +49,7 @@ kubectl get pods --show-labels     # endpoints ≠ replicas: who else matches th
 kubectl describe pod <pod>         # Events: where does Scheduled→Pulled→Started stop?
 kubectl logs <pod> [--previous]    # what the app says (empty if never Started → read events)
 kubectl logs -n kube-system deploy/traefik   # an object 'does nothing' (rule ignored)? its controller says why
+kubectl describe application <app> -n argocd # app not updated? Conditions / Sync Result say why (path, namespace...)
 ```
 
 **Verify by measuring, not by eye:**

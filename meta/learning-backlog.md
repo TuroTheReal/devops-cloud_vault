@@ -6,7 +6,7 @@ tags:
   - todo
   - planned
 created: 2026-05-04
-updated: 2026-12-01
+updated: 2026-12-03
 status: active
 ---
 
@@ -58,7 +58,7 @@ status: active
 
 - [x] [[concepts/ci-cd/ci-cd-basics]] — GitHub Actions, GitOps, pipeline build → test → deploy
 
-**Lié à**: futur [[MOC-CICD-Pipeline]] (à créer aussi)
+**Lié à**: [[MOC-CICD-Pipeline]]
 
 ---
 
@@ -86,14 +86,17 @@ status: active
 
 ---
 
-## ☸️ Kubernetes : 2 concepts à écrire
+## ☸️ Kubernetes : 7 concepts à écrire
 
-> Concepts core pour le projet k8s.
+> Référencés dans [[MOC-Kubernetes-Fundamentals]] comme `(planned)` (Phase 5). Core done : [[k8s-controllers]] (Deployments, ReplicaSets), [[gitops-principles]] (rangé dans `concepts/ci-cd/` : GitOps n'est pas propre à K8s).
 
-- [ ] [[concepts/kubernetes/k8s-controllers]] — Deployments, StatefulSets, DaemonSets
-- [ ] [[concepts/kubernetes/gitops-principles]] : GitOps = pratique (4 principes OpenGitOps), Argo CD / Flux = outils, pull vs push, drift et selfHeal
-
-**Lié à**: futur [[MOC-Kubernetes-Fundamentals]]
+- [ ] [[concepts/kubernetes/k8s-config-secrets]] : ConfigMaps, Secrets, sealed/external secrets
+- [ ] [[concepts/kubernetes/k8s-storage]] : PV / PVC / StorageClass
+- [ ] [[concepts/kubernetes/k8s-statefulsets-daemonsets]] : identité stable, un pod par node
+- [ ] [[concepts/kubernetes/k8s-rbac]] : ServiceAccounts, Roles, moindre privilège
+- [ ] [[concepts/kubernetes/k8s-network-policies]] : vraie isolation entre namespaces
+- [ ] [[concepts/kubernetes/helm-basics]] : charts, values, releases
+- [ ] [[concepts/kubernetes/k8s-observability]] : kube-prometheus-stack, ServiceMonitors
 
 ---
 
@@ -118,8 +121,8 @@ status: active
 
 > Référencés dans [[MOC-Docker-Production]].
 
-- [ ] [[MOCs/MOC-Kubernetes-Fundamentals]] — Pods, Services, Ingress, StatefulSets
-- [ ] [[MOCs/MOC-CICD-Pipeline]] — GitHub Actions, GitOps avec ArgoCD
+- [x] [[MOCs/MOC-Kubernetes-Fundamentals]] — Pods, Services, Ingress, StatefulSets
+- [x] [[MOCs/MOC-CICD-Pipeline]] — GitHub Actions, GitOps avec ArgoCD
 
 ---
 
@@ -132,12 +135,12 @@ status: active
 | Concepts Docker                       | 1        |
 | Concepts Linux                        | 1        |
 | Concepts Git/CI-CD                    | 0        |
-| Concepts Kubernetes                   | 2        |
+| Concepts Kubernetes                   | 7        |
 | Concepts Tools                        | 1        |
 | Cheatsheets (extractions projets)     | 3        |
 | Troubleshooting (extractions projets) | 1        |
-| MOCs futurs                           | 2        |
-| **Total**                             | **23**   |
+| MOCs futurs                           | 0        |
+| **Total**                             | **26**   |
 
 ---
 
@@ -151,7 +154,7 @@ status: active
 ### Moyen terme
 
 1. **Terraform avancé** : `terraform-modules`, `terraform-remote-state` — production-ready
-2. **Kubernetes** : MOC + concepts core — Phase 2 [[roadmap]]
+2. ~~**Kubernetes** : MOC + concepts core~~ : done ([[MOC-Kubernetes-Fundamentals]]), reste Phase 5
 
 ### Long terme (extractions)
 

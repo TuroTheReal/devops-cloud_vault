@@ -7,8 +7,8 @@ tags:
 
 <p align="center">
   <img src="https://img.shields.io/badge/Status-Active-brightgreen.svg"/>
-  <img src="https://img.shields.io/badge/Updated-2025--01-blue.svg"/>
-  <img src="https://img.shields.io/badge/Documents-14-purple.svg"/>
+  <img src="https://img.shields.io/badge/Updated-2026--12-blue.svg"/>
+  <img src="https://img.shields.io/badge/Documents-15-purple.svg"/>
 </p>
 
 <p align="center">
@@ -54,6 +54,7 @@ tags:
 ```
 cheatsheets/
 ├── docker/           # 3 cheatsheets
+├── kubernetes/       # 1 cheatsheet
 ├── linux/            # 2 cheatsheets
 ├── prometheus/       # 1 cheatsheet
 ├── loki/             # 1 cheatsheet
@@ -113,6 +114,16 @@ graph LR
 | [[docker-swarm-commands]] | Swarm orchestration | ✅ |
 
 **Prerequisites**: None
+
+---
+
+### ☸️ Kubernetes (1)
+
+**Focus**: Cluster operations, rollouts, Argo CD, k3d
+
+| Document | Description | Status |
+|----------|-------------|--------|
+| [[kubectl-commands]] | kubectl, Argo CD, k3d | ✅ |
 
 ---
 
@@ -243,9 +254,9 @@ graph LR
 
 ## 📊 Stats
 
-- **Documents**: 14
-- **Categories**: 11
-- **Last Updated**: 2026-07-21
+- **Documents**: 15
+- **Categories**: 12
+- **Last Updated**: 2026-12-03
 - **Completion**: 100%
 
 ---
