@@ -33,6 +33,14 @@ tags:
 
 **0. Note** time, exact symptom/error, who is affected. Log every action you take.
 
+**0bis. Monitoring first, if there is any**: active alerts, service dashboard, centralized logs. Answer 3 questions before touching the system:
+
+- **Since when?** match the symptom start with a graph, deploy or sync
+- **What scope?** one pod/container, one node/host, everything
+- **What changed just before?** deploy, GitOps sync, config, traffic
+
+No monitoring → same 3 questions with the tools of step 1. Monitoring says *what* and *when*, the flow below finds *why*.
+
 **Route yourself:**
 
 | You have... | Go to |
@@ -286,7 +294,7 @@ Each incident guide follows [[troubleshooting-template]]:
 
 - **Documents**: 7
 - **Categories**: 4
-- **Last Updated**: 2026-12-02
+- **Last Updated**: 2026-12-04
 - **Completion**: 10%
 
 ---
