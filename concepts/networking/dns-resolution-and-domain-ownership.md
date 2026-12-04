@@ -14,7 +14,7 @@ time-to-learn: 3h
 # Networking - DNS Resolution & Domain Ownership
 
 **Prerequisites**: [[networking-fundamentals]]
-**Related to**: [[cloudflare-dns-proxied-records-and-placeholders]]
+**Related to**: [[cloudflare-dns-proxied-records-and-placeholders]], [[request-lifecycle-dns-tcp-tls-http]]
 
 ---
 
@@ -104,6 +104,7 @@ My machine asks **one** question to the **recursive resolver** (my ISP's, or `1.
 - ⑧ is the only answer back to me: one question (①), one answer.
 - Next lookup of `suiton.app` within 120s: ① → ⑧ straight from cache. `other.app`: skips the root, starts at ④.
 - Proxied record (orange cloud): ⑦ returns a Cloudflare IP, so ⑨ goes through Cloudflare.
+- ⑨ in detail (TCP → TLS → HTTP): [[request-lifecycle-dns-tcp-tls-http]]
 
 Each answer goes **straight back to the resolver**, never through the previous hops: the root never learns the final IP, it only said "go there". The resolver is the only one that comes back to me.
 
@@ -140,6 +141,27 @@ Two different TTLs depending on what I change:
 | `MX` | where to send the domain's mail |
 | `TXT` | free text (prove the domain is mine, SPF/DKIM for mail) |
 | `NS` | which servers are authoritative |
+
+**A / AAAA = the only records that link a name to an IP.** Everything else (CNAME, MX, TXT, NS) never gives an IP directly.
+
+```text
+suiton.app       A      35.157.26.135    # one line = one IP
+suiton.app       A      63.176.8.218     # 2nd server: client picks one, the other is a backup
+suiton.app       AAAA   2a01:4f8::1      # same idea, IPv6 format
+www.suiton.app   CNAME  suiton.app       # "go ask suiton.app"
+api.suiton.app   CNAME  suiton.app       # other name, same target: allowed
+```
+
+- **A / AAAA**: one line per IP. Same IP twice on one name = useless (it's a set). One IP for many names = normal (one server, many sites).
+- **CNAME**: a redirect to another name, which must end on an A / AAAA, otherwise no IP.
+  - **One CNAME per name, and nothing else on that name** (no A, no MX): it's either "go elsewhere" or "here's my info", never both. That's why the apex can't be a CNAME: it must carry `NS`.
+  - **Many names can point to the same target.**
+- **Why CNAME if everything lands on the same IP?**
+  - The server still knows which name was asked (SNI / `Host`) and routes it, like `host:` rules in [[k8s-ingress]]: same building, different shops.
+  - Server changes IP → edit **one** A, every CNAME follows.
+  - Point to a service whose IP I don't control (`www CNAME suiton.netlify.app`): they keep their A up to date.
+
+**What happens after the IP**: TCP, TLS, HTTP and where encryption starts → [[request-lifecycle-dns-tcp-tls-http]]
 
 ---
 
@@ -191,7 +213,13 @@ arthurbernard.dev.  120     A   35.157.26.135                        # 4. DNS ho
 </details>
 
 <details>
-<summary><strong>Q4:</strong> I switched NS from OVH to Cloudflare 1h ago on a `.com`. Can I delete the records at OVH?</summary>
+<summary><strong>Q4:</strong> `www` and `api` are both CNAME to `suiton.app`. Why not just put the A directly on each?</summary>
+
+**Answer**: Works too, but the IP change then means editing every A. With CNAME: edit the apex A once, all follow. The server still tells `www` from `api` via SNI / `Host`.
+</details>
+
+<details>
+<summary><strong>Q5:</strong> I switched NS from OVH to Cloudflare 1h ago on a `.com`. Can I delete the records at OVH?</summary>
 
 **Answer**: No. The NS delegation TTL is set by the registry (`.com` = 48h), some resolvers still ask OVH's servers. Keep them until it expires.
 </details>

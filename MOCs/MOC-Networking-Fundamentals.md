@@ -29,7 +29,7 @@ Master network fundamentals from Layer 3 protocols (IP, ICMP) to cloud networkin
 
 ## 📚 Learning Path
 
-### Phase 1: Network Basics (13h total)
+### Phase 1: Network Basics (16h total)
 
 **Goal**: Understand IP addresses, ports, DNS, and basic connectivity testing
 
@@ -43,18 +43,23 @@ Master network fundamentals from Layer 3 protocols (IP, ICMP) to cloud networkin
    - **You'll learn**: registry vs registrar vs DNS host, the resolver walk (root → TLD → authoritative), TTL and "propagation"
    - **Hands-on**: `whois`, `dig NS`, `dig +trace` on your own domain
 
+3. **[[request-lifecycle-dns-tcp-tls-http]]** ⭐⭐ (3h)
+   - **Why now**: the IP is found, now what? The path every HTTPS request takes
+   - **You'll learn**: TCP handshake, TLS and where encryption starts, SNI / Host, what an observer sees
+   - **Hands-on**: `curl -w` timings and `curl -v` on your own site
+
 ---
 
 ### Phase 2: OSI Model & Layer 3 Protocols (18h total)
 
 **Goal**: Master Layer 3 networking with ICMP protocol (ping, traceroute)
 
-3. **[[networking-fundamentals#5. OSI Model (The 7 Layers)|networking-fundamentals#OSI Model]]** ⭐⭐ (3h)
+4. **[[networking-fundamentals#5. OSI Model (The 7 Layers)|networking-fundamentals#OSI Model]]** ⭐⭐ (3h)
    - **Why now**: After basic concepts, understand the OSI stack to know which layer you're troubleshooting
    - **You'll learn**: 7 layers of OSI, focus on L3 (Network), L4 (Transport), L7 (Application)
    - **Mental model**: Sending a package = Layer 7 (content) → L4 (delivery method) → L3 (routing) → L1 (truck)
 
-4. **Practice with ping/traceroute** ⭐⭐⭐ (15h)
+5. **Practice with ping/traceroute** ⭐⭐⭐ (15h)
    - **Why now**: Apply Layer 3 knowledge with real tools
    - **You'll learn**: ICMP Echo Request/Reply, TTL manipulation, network path discovery
    - **Hands-on**:
@@ -71,12 +76,12 @@ Master network fundamentals from Layer 3 protocols (IP, ICMP) to cloud networkin
 
 **Goal**: Understand container networking, bridge vs overlay networks
 
-5. **[[docker-network-isolation]]** ⭐⭐⭐ (6h)
+6. **[[docker-network-isolation]]** ⭐⭐⭐ (6h)
    - **Why now**: Containers need to communicate - understand Docker's networking stack
    - **You'll learn**: Bridge networks (single host), overlay networks (multi-host), network namespaces
    - **Connection to OSI**: Bridge = Layer 2, Overlay = Layer 3 (VXLAN encapsulation)
 
-6. **[[docker-swarm-overlay-networks]]** ⭐⭐⭐⭐ (6h)
+7. **[[docker-swarm-overlay-networks]]** ⭐⭐⭐⭐ (6h)
    - **Why now**: Production containers run on multiple hosts - need overlay networks
    - **You'll learn**: Service discovery, routing mesh, load balancing across nodes
    - **Real use**: Docker Swarm, Kubernetes pod networking uses similar concepts
@@ -107,7 +112,7 @@ Master network fundamentals from Layer 3 protocols (IP, ICMP) to cloud networkin
 ## 📊 Progress Tracking
 
 ```yaml
-Total estimated time: 43h
+Total estimated time: 46h
 Difficulty: ⭐⭐⭐⭐ (4/5)
 Prerequisites: Linux basics, command line comfort
 ```

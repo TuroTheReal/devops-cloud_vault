@@ -17,7 +17,7 @@ time-to-learn: 10h
 # Networking Fundamentals
 
 **Prerequisites**: None (foundational)
-**Related to**: [[docker-swarm-overlay-networks]], [[linux-firewall-ufw]], [[2024-11-ft-ping-traceroute]], [[cloudflare-dns-proxied-records-and-placeholders]], [[dns-resolution-and-domain-ownership]]
+**Related to**: [[docker-swarm-overlay-networks]], [[linux-firewall-ufw]], [[2024-11-ft-ping-traceroute]], [[cloudflare-dns-proxied-records-and-placeholders]], [[dns-resolution-and-domain-ownership]], [[request-lifecycle-dns-tcp-tls-http]]
 **Learned from**: ft_ping, ft_traceroute (42 School projects)
 
 ---

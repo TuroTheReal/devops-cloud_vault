@@ -15,7 +15,7 @@ time-to-learn: 5h
 # Kubernetes - Ingress
 
 **Prerequisites**: [[k8s-services]], [[traefik-integration]]
-**Related to**: [[networking-fundamentals]]
+**Related to**: [[networking-fundamentals]], [[request-lifecycle-dns-tcp-tls-http]]
 
 ---
 

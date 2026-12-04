@@ -8,7 +8,7 @@ tags:
 <p align="center">
   <img src="https://img.shields.io/badge/Status-Active-brightgreen.svg"/>
   <img src="https://img.shields.io/badge/Updated-2026--12-blue.svg"/>
-  <img src="https://img.shields.io/badge/Documents-50-purple.svg"/>
+  <img src="https://img.shields.io/badge/Documents-51-purple.svg"/>
 </p>
 
 <p align="center">
@@ -62,7 +62,7 @@ concepts/
 ├── monitoring/       # 5 concepts
 ├── terraform/        # 3 concepts
 ├── terramate/        # 1 concept
-├── networking/       # 3 concepts
+├── networking/       # 4 concepts
 ├── git/              # 2 concepts
 ├── aws/              # 2 concepts
 ├── ansible/          # 1 concept
@@ -186,7 +186,7 @@ graph LR
 
 ---
 
-### 🌐 Networking (3)
+### 🌐 Networking (4)
 
 **Focus**: Network fundamentals
 
@@ -194,6 +194,7 @@ graph LR
 |----------|-------------|--------|
 | [[networking-fundamentals]] | TCP/IP, DNS, OSI | ✅ |
 | [[dns-resolution-and-domain-ownership]] | Registry/registrar, resolver walk, TTL | 🚧 |
+| [[request-lifecycle-dns-tcp-tls-http]] | TCP, TLS, HTTP, where encryption starts | 🚧 |
 | [[first-party-tagging-edge-gateway]] | First-party tagging via edge rewrite | 🚧 |
 
 ---
@@ -351,7 +352,7 @@ graph LR
 
 ## 📊 Stats
 
-- **Documents**: 50
+- **Documents**: 51
 - **Categories**: 15
 - **Last Updated**: 2026-12-04
 - **Completion**: 100%
