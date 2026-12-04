@@ -80,6 +80,8 @@ Each step fails differently: no IP = DNS, timeout = TCP (firewall, port), certif
 **My understanding**:
 The DNS only brings me to the machine. One IP can host many sites, so the browser announces the name twice: in **SNI** (TLS, to pick the right certificate) and in the **`Host`** header (HTTP, to pick the right site). That's what an Ingress / Traefik routes on with `host:` rules, see [[k8s-ingress]].
 
+**SNI** (Server Name Indication) = the domain name the browser writes in its very first TLS message (ClientHello). Why in clear: each site on the IP has its own certificate, and the server must pick the right one **before** encryption exists. The `Host` header comes too late: it's inside the encrypted HTTP. Chicken and egg, so SNI travels in clear (unless ECH).
+
 ---
 
 ### 3. What an observer sees
