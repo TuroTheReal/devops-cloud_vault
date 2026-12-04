@@ -92,7 +92,7 @@ devops-cloud_vault/
 │   ├── monitoring/           # Observability (5 concepts: Prometheus, Grafana, Loki, ELK, golden signals)
 │   ├── ci-cd/                # CI/CD basics + GitOps principles (2 concepts)
 │   ├── deployment/           # release / cutover strategies (blue-green, canary)
-│   ├── networking/           # Fundamentals, OSI, ICMP + first-party edge tagging (2 concepts)
+│   ├── networking/           # Fundamentals, OSI, ICMP, DNS ownership, request lifecycle + first-party edge tagging (4 concepts)
 │   ├── terraform/            # IaC provisioning, ignore_changes, drift reconcile (3 concepts)
 │   ├── terramate/            # Terraform stack orchestration (1 concept)
 │   └── traefik/              # Reverse proxy concepts
@@ -462,7 +462,7 @@ This vault will support preparation for:
 
 - **Total Documents**: 93 active documents (excluding meta/templates)
 - **Cheatsheets**: 15 files across 12 folders (ansible, aws, cloudflare, docker × 3, github, kubernetes, linux × 2, loki, prometheus, taskfile, terraform, traefik)
-- **Concepts**: 49 files across 15 folders (ansible, aws, ci-cd × 2, cloud × 2, cloudflare × 5, deployment, docker × 11, git, kubernetes × 6, linux, monitoring, networking × 2, terraform × 3, terramate, traefik)
+- **Concepts**: 51 files across 15 folders (ansible, aws, ci-cd × 2, cloud × 2, cloudflare × 5, deployment, docker × 11, git, kubernetes × 6, linux, monitoring, networking × 4, terraform × 3, terramate, traefik)
 - **Projects**: 7 real-world learning reports (~340h documented)
 - **MOCs**: 9 learning paths (Docker, Kubernetes, CI/CD, Linux Security, Networking, Cloud AWS, IaC, Monitoring, Cloudflare Edge)
 - **Troubleshooting**: 7 entries (kubernetes × 2, docker × 3, monitoring × 1, cloudflare × 1)

@@ -33,11 +33,11 @@ Master Infrastructure as Code to provision cloud resources (Terraform) and confi
 
 **Goal**: Understand the core workflow of Terraform and Ansible.
 
-1. **[[concepts/terraform/terraform-fundamentals]]** ⭐⭐⭐⭐ (15h)
+1. **[[terraform-fundamentals]]** ⭐⭐⭐⭐ (15h)
    - **Why first**: Terraform provisions the infrastructure (servers, networks, storage)
    - **You'll learn**: init/plan/apply workflow, tfstate, providers, basic resources
 
-2. **[[concepts/ansible/ansible-fundamentals]]** ⭐⭐⭐ (12h)
+2. **[[ansible-fundamentals]]** ⭐⭐⭐ (12h)
    - **Why now**: Ansible configures what Terraform creates
    - **You'll learn**: Playbooks, inventory, idempotence, modules, handlers
 
@@ -47,19 +47,19 @@ Master Infrastructure as Code to provision cloud resources (Terraform) and confi
 
 **Goal**: Production-ready IaC with modules, remote state, and secrets.
 
-3. **[[concepts/terraform/terraform-modules]]** ⭐⭐⭐ (planned)
+3. **[[terraform-modules]]** ⭐⭐⭐ (planned)
    - **Why now**: Reusable, shareable infrastructure code
    - **You'll learn**: Module structure, inputs/outputs, registry modules
 
-4. **[[concepts/terraform/terraform-remote-state]]** ⭐⭐⭐ (planned)
+4. **[[terraform-remote-state]]** ⭐⭐⭐ (planned)
    - **Why now**: Team collaboration requires shared state
    - **You'll learn**: S3 backend, state locking with DynamoDB
 
-5. **[[concepts/ansible/ansible-vault]]** ⭐⭐ (planned)
+5. **[[ansible-vault]]** ⭐⭐ (planned)
    - **Why now**: Secure secrets management in playbooks
    - **You'll learn**: Encrypting variables, vault passwords, best practices
 
-6. **[[concepts/ansible/ansible-roles]]** ⭐⭐⭐ (planned)
+6. **[[ansible-roles]]** ⭐⭐⭐ (planned)
    - **Why now**: Organize complex playbooks
    - **You'll learn**: Role structure, Galaxy, reusable roles
 
@@ -69,7 +69,7 @@ Master Infrastructure as Code to provision cloud resources (Terraform) and confi
 
 **Goal**: Automate IaC in pipelines.
 
-7. **[[concepts/terraform/terraform-cicd]]** ⭐⭐⭐⭐ (planned)
+7. **[[terraform-cicd]]** ⭐⭐⭐⭐ (planned)
    - **Why now**: GitOps workflow for infrastructure
    - **You'll learn**: Plan in PR, apply on merge, Atlantis/Spacelift
 
@@ -90,7 +90,7 @@ Master Infrastructure as Code to provision cloud resources (Terraform) and confi
 ```yaml
 Total estimated time: ~57h (27h + ~30h planned)
 Difficulty: ⭐⭐⭐⭐ (4/5)
-Prerequisites: [[MOCs/MOC-Linux-Security]], [[MOCs/MOC-Cloud-AWS]]
+Prerequisites: [[MOC-Linux-Security]], [[MOC-Cloud-AWS]]
 ```
 
 | Phase | Time |
@@ -105,7 +105,7 @@ Prerequisites: [[MOCs/MOC-Linux-Security]], [[MOCs/MOC-Cloud-AWS]]
 ## 🔄 Next Steps
 
 After completing this path, you'll be ready for:
-- **[[MOCs/MOC-Kubernetes-Fundamentals]]**: Deploy K8s with Terraform, configure with Helm
+- **[[MOC-Kubernetes-Fundamentals]]**: Deploy K8s with Terraform, configure with Helm
 - **GitOps**: ArgoCD, Flux for continuous delivery
 
 ---
@@ -124,9 +124,9 @@ After completing this path, you'll be ready for:
 - Forgetting egress rules (containers can't reach Internet)
 - Committing tfstate with secrets (use remote backend)
 
-**Cheatsheets**: [[cheatsheets/terraform/terraform-commands]] | [[cheatsheets/ansible/ansible-commands]]
+**Cheatsheets**: [[terraform-commands]] | [[ansible-commands]]
 
-**Related MOC**: [[MOCs/MOC-Cloudflare-Edge]] — Terraform ownership & drift reconcile applied in a real migration ([[concepts/terraform/terraform-ignore-changes-partial-ownership]], [[concepts/terraform/terraform-reconcile-manual-drift]])
+**Related MOC**: [[MOC-Cloudflare-Edge]] — Terraform ownership & drift reconcile applied in a real migration ([[terraform-ignore-changes-partial-ownership]], [[terraform-reconcile-manual-drift]])
 
 ---
 

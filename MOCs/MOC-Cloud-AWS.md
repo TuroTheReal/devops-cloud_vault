@@ -32,7 +32,7 @@ Master AWS core services to provision, secure, and manage cloud infrastructure. 
 
 **Goal**: Understand core AWS concepts and deploy your first EC2 instance securely.
 
-1. **[[concepts/aws/aws-fundamentals]]** ⭐⭐⭐ (20h)
+1. **[[aws-fundamentals]]** ⭐⭐⭐ (20h)
    - **Why first**: Foundation for everything else on AWS
    - **You'll learn**: EC2, IAM (Users/Roles/Policies), Security Groups, basic services overview
 
@@ -42,15 +42,15 @@ Master AWS core services to provision, secure, and manage cloud infrastructure. 
 
 **Goal**: Design secure VPCs and manage data with S3.
 
-2. **[[concepts/aws/aws-vpc]]** ⭐⭐⭐ (planned)
+2. **[[aws-vpc]]** ⭐⭐⭐ (planned)
    - **Why now**: Understand how AWS networking works before deploying complex architectures
    - **You'll learn**: Subnets, route tables, NAT gateways, VPC peering
 
-3. **[[concepts/aws/aws-alb]]** ⭐⭐⭐ (planned)
+3. **[[aws-alb]]** ⭐⭐⭐ (planned)
    - **Why now**: Most used load-balancer service, used everywhere
    - **You'll learn**: load balancing, routing, target groups & health checks, TLS with AWS ACM
 
-4. **[[concepts/aws/aws-s3]]** ⭐⭐ (planned)
+4. **[[aws-s3]]** ⭐⭐ (planned)
    - **Why now**: Most common storage service, used everywhere
    - **You'll learn**: Buckets, policies, lifecycle rules, static hosting
 
@@ -60,11 +60,11 @@ Master AWS core services to provision, secure, and manage cloud infrastructure. 
 
 **Goal**: Use managed services instead of self-hosting.
 
-5. **[[concepts/aws/aws-rds]]** ⭐⭐⭐ (planned)
+5. **[[aws-rds]]** ⭐⭐⭐ (planned)
    - **Why now**: Managed databases are production standard
    - **You'll learn**: RDS setup, backups, Multi-AZ, security
 
-6. **[[concepts/aws/aws-secrets-manager]]** ⭐⭐ (planned)
+6. **[[aws-secrets-manager]]** ⭐⭐ (planned)
    - **Why now**: Secure credential management
    - **You'll learn**: Secrets rotation, integration with EC2/Lambda
 
@@ -74,11 +74,11 @@ Master AWS core services to provision, secure, and manage cloud infrastructure. 
 
 **Goal**: Modern deployment patterns on AWS.
 
-7. **[[concepts/aws/aws-ecs_eks]]** ⭐⭐⭐⭐ (planned)
+7. **[[aws-ecs_eks]]** ⭐⭐⭐⭐ (planned)
    - **Why now**: Container orchestration on AWS
    - **You'll learn**: ECS Fargate, task definitions, service discovery
 
-8. **[[concepts/aws/aws-lambda]]** ⭐⭐⭐ (planned)
+8. **[[aws-lambda]]** ⭐⭐⭐ (planned)
    - **Why now**: Serverless for event-driven workloads
    - **You'll learn**: Functions, triggers, API Gateway integration
 
@@ -99,7 +99,7 @@ Master AWS core services to provision, secure, and manage cloud infrastructure. 
 ```yaml
 Total estimated time: ~70h (20h + ~50h planned)
 Difficulty: ⭐⭐⭐ (3/5)
-Prerequisites: [[MOCs/MOC-Networking-Fundamentals]], [[MOCs/MOC-Linux-Security]]
+Prerequisites: [[MOC-Networking-Fundamentals]], [[MOC-Linux-Security]]
 ```
 
 | Phase | Time |
@@ -119,7 +119,7 @@ After completing this path, you'll be ready for:
 
 ## 📝 Certification Notes
 
-- **[[concepts/aws/aws-cloud-practitioner-clf-c02]]** — CLF-C02 key concepts overview (cheat sheet)
+- **[[aws-cloud-practitioner-clf-c02]]** — CLF-C02 key concepts overview (cheat sheet)
 
 ---
 
@@ -136,7 +136,7 @@ After completing this path, you'll be ready for:
 - Hardcoding credentials instead of using IAM roles
 - Public S3 buckets exposing data
 
-**Cheatsheet**: [[cheatsheets/aws/aws-cli]]
+**Cheatsheet**: [[aws-cli]]
 
 ---
 

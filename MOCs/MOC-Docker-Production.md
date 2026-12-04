@@ -154,11 +154,11 @@ After completing this path, you'll be ready for:
 
 **Common issues and solutions**:
 
-1. **[[troubleshooting/docker/restart-config-not-applied]]** ⭐⭐
+1. **[[restart-config-not-applied]]** ⭐⭐
    - Container config not applied after VPS reboot
    - `docker restart` ≠ `docker-compose up -d`
 
-2. **[[troubleshooting/docker/disk-full-logs]]** ⭐⭐
+2. **[[disk-full-logs]]** ⭐⭐
    - Disk full from container logs
    - Log rotation and limits
 

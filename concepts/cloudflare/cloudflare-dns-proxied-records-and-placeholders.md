@@ -12,7 +12,7 @@ time-to-learn: 7h
 
 # Proxied DNS Records & Placeholders - Cloudflare
 
-**Prerequisites**: [[networking-fundamentals]]
+**Prerequisites**: [[networking-fundamentals]], [[dns-resolution-and-domain-ownership]]
 **Related to**: [[cloudflare-custom-domain-vs-route]], [[cloudflare-origin-rules]]
 
 ---
