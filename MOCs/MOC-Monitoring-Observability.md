@@ -34,11 +34,11 @@ Master the 3 pillars of observability (Metrics, Logs, Traces) with focus on Prom
 
 **Goal**: Understand basics and deploy a working Prometheus/Grafana stack.
 
-1. **[[concepts/monitoring/prometheus-grafana-basics]]** ⭐⭐ (8h)
+1. **[[prometheus-grafana-basics]]** ⭐⭐ (8h)
    - **Why now**: Essential technical foundation - how to collect and visualize metrics
    - **You'll learn**: Prometheus architecture, metric types, PromQL basics, Grafana provisioning
 
-2. **[[cheatsheets/prometheus/promql-commands]]** ⭐⭐ (3h)
+2. **[[promql-commands]]** ⭐⭐ (3h)
    - **Why now**: Quick reference for queries - you'll need this constantly
    - **You'll learn**: PromQL syntax, rate/sum/histogram_quantile functions, common patterns
 
@@ -50,11 +50,11 @@ Master the 3 pillars of observability (Metrics, Logs, Traces) with focus on Prom
 
 **Goal**: Know what to monitor and how to structure dashboards.
 
-3. **[[concepts/monitoring/golden-signals-slo]]** ⭐⭐⭐ (6h)
+3. **[[golden-signals-slo]]** ⭐⭐⭐ (6h)
    - **Why now**: Now that you can collect metrics, learn which ones matter
    - **You'll learn**: 4 Golden Signals, SLI/SLO/SLA, Error Budget, metrics by service type
 
-4. **[[concepts/monitoring/alerting-best-practices]]** ⭐⭐⭐ (4h)
+4. **[[alerting-best-practices]]** ⭐⭐⭐ (4h)
    - **Why now**: Dashboards are nice, but alerts wake you when things break
    - **You'll learn**: Alert on symptoms vs causes, avoid alert fatigue, runbooks
 
@@ -75,10 +75,10 @@ Master the 3 pillars of observability (Metrics, Logs, Traces) with focus on Prom
 
 #### Option A: Loki + Alloy Stack (Recommended for starters, or small budget/space)
 
-5a. **[[concepts/monitoring/loki-alloy-basics]]** ⭐⭐⭐ (8h)
+5a. **[[loki-alloy-basics]]** ⭐⭐⭐ (8h)
    - **Why Loki**: Same visualizer as metrics (Grafana), lighter than ELK, label-based like Prometheus
    - **You'll learn**: Alloy collector, Loki storage, LogQL queries
-   - **Cheatsheet**: [[cheatsheets/loki/logql-commands]]
+   - **Cheatsheet**: [[logql-commands]]
 
 **PLG vs ELK comparison**:
 ```
@@ -93,7 +93,7 @@ PLG (Promtail + Loki + Grafana)          ELK (Elasticsearch + Logstash + Kibana)
 
 #### Option B: ELK Stack (For scale)
 
-5b. **[[concepts/monitoring/elk-stack-basics]]** ⭐⭐⭐ (10h)
+5b. **[[elk-stack-basics]]** ⭐⭐⭐ (10h)
    - **Why ELK**: Full-text search, powerful analytics, industry standard
    - **You'll learn**: Elasticsearch, Logstash, Kibana, log aggregation
 
@@ -105,15 +105,15 @@ PLG (Promtail + Loki + Grafana)          ELK (Elasticsearch + Logstash + Kibana)
 
 **Goal**: Know how to react when monitoring itself has problems.
 
-6. **[[troubleshooting/monitoring/grafana-no-data]]** ⭐⭐ (1h30)
+6. **[[grafana-no-data]]** ⭐⭐ (1h30)
    - **Why now**: "No data" is the #1 problem you'll encounter
    - **You'll learn**: Debug selectors, Grafana variables, check Prometheus targets
 
-7. **[[troubleshooting/docker/disk-full-logs]]** ⭐⭐ (1h30)
+7. **[[disk-full-logs]]** ⭐⭐ (1h30)
    - **Why now**: Logs can fill disk and crash the whole monitoring stack
    - **You'll learn**: Log rotation, Docker limits, cleanup
 
-8. **[[troubleshooting/docker/restart-config-not-applied]]** ⭐⭐ (1h)
+8. **[[restart-config-not-applied]]** ⭐⭐ (1h)
    - **Why now**: Docker restart ≠ config reload - monitoring targets go "down" after VPS reboot
    - **You'll learn**: Container lifecycle, docker-compose up vs restart, network reconnection
 

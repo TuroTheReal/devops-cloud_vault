@@ -17,7 +17,7 @@ time-to-learn: 10h
 # Networking Fundamentals
 
 **Prerequisites**: None (foundational)
-**Related to**: [[docker-swarm-overlay-networks]], [[linux-firewall-ufw]], [[2024-11-ft-ping-traceroute]], [[cloudflare-dns-proxied-records-and-placeholders]]
+**Related to**: [[docker-swarm-overlay-networks]], [[linux-firewall-ufw]], [[2024-11-ft-ping-traceroute]], [[cloudflare-dns-proxied-records-and-placeholders]], [[dns-resolution-and-domain-ownership]]
 **Learned from**: ft_ping, ft_traceroute (42 School projects)
 
 ---
@@ -72,6 +72,7 @@ DNS = Translation of domain name → IP
 - `google.com` → `142.250.185.46`
 - Avoids memorizing IPs
 - Hierarchy: Root → TLD (.com) → Domain (google)
+- Deep dive (registry/registrar, resolver walk, TTL): [[dns-resolution-and-domain-ownership]]
 
 ---
 

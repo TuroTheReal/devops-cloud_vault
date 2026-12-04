@@ -69,7 +69,7 @@ Master the path of a change: branch, PR, version, pipeline (build → test → g
 
 ### Phase 4: Advanced Pipelines (planned)
 
-5. **[[concepts/terraform/terraform-cicd]]** ⭐⭐⭐⭐ (planned): plan/apply in CI
+5. **[[terraform-cicd]]** ⭐⭐⭐⭐ (planned): plan/apply in CI
 
 ---
 

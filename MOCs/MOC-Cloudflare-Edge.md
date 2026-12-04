@@ -7,7 +7,7 @@ tags:
   - dns
   - terraform
 created: 2026-07-21
-updated: 2026-12-02
+updated: 2026-12-04
 status: active
 ---
 
@@ -35,10 +35,10 @@ Understand how Cloudflare routes a request through its products (DNS → rules �
 
 **Goal**: Understand edge vs origin before touching Cloudflare specifics.
 
-1. **[[concepts/cloud/cloud-fundamentals]]** ⭐⭐ (8h)
+1. **[[cloud-fundamentals]]** ⭐⭐ (8h)
    - **Why first**: compute/storage + IaaS/PaaS/SaaS frame everything else
    - **You'll learn**: where a workload lives, and how much of it you manage
-2. **[[concepts/cloud/edge-computing-fundamentals]]** ⭐⭐⭐ (6h)
+2. **[[edge-computing-fundamentals]]** ⭐⭐⭐ (6h)
    - **Why now**: edge is the family Cloudflare Workers belongs to
    - **You'll learn**: edge vs origin, CDN → edge compute, serverless-edge constraints
 
@@ -48,19 +48,19 @@ Understand how Cloudflare routes a request through its products (DNS → rules �
 
 **Goal**: Master how a request flows and how Worker attachment changes behaviour.
 
-3. **[[concepts/cloudflare/cloudflare-request-traffic-sequence]]** ⭐⭐⭐⭐ (6h)
+3. **[[cloudflare-request-traffic-sequence]]** ⭐⭐⭐⭐ (6h)
    - **Why now**: the order/terminal model explains every later surprise
    - **You'll learn**: what runs first, and what stops the chain
-4. **[[concepts/cloudflare/cloudflare-custom-domain-vs-route]]** ⭐⭐⭐⭐ (12h)
+4. **[[cloudflare-custom-domain-vs-route]]** ⭐⭐⭐⭐ (12h)
    - **Why now**: the flagship distinction, and the root of the incident
    - **You'll learn**: Custom Domain = Worker is origin; Route = pattern, pipeline stays
-5. **[[concepts/cloudflare/cloudflare-origin-rules]]** ⭐⭐⭐ (6h)
+5. **[[cloudflare-origin-rules]]** ⭐⭐⭐ (6h)
    - **Why now**: the feature a Custom Domain can silently bypass
    - **You'll learn**: per-path origin rewrite, and when it no-ops
-6. **[[concepts/cloudflare/cloudflare-dns-proxied-records-and-placeholders]]** ⭐⭐⭐ (7h)
+6. **[[cloudflare-dns-proxied-records-and-placeholders]]** ⭐⭐⭐ (7h)
    - **Why now**: the placeholder record is half the incident fix
    - **You'll learn**: proxied vs DNS-only, placeholder records, apex/CNAME flattening
-7. **[[troubleshooting/cloudflare/cloudflare-worker-shadows-origin-rule]]** (troubleshooting) (6h)
+7. **[[cloudflare-worker-shadows-origin-rule]]** (troubleshooting) (6h)
    - **Why now**: the incident, distilled — symptom, cause, no-downtime fix
    - **You'll learn**: why sites tied to the origin went down, and the swap that fixed it
 
@@ -70,10 +70,10 @@ Understand how Cloudflare routes a request through its products (DNS → rules �
 
 **Goal**: Know what you're migrating from and to.
 
-8. **[[concepts/cloudflare/cloudflare-workers-vs-pages]]** ⭐⭐ (6h)
+8. **[[cloudflare-workers-vs-pages]]** ⭐⭐ (6h)
    - **Why now**: the migration rationale
    - **You'll learn**: Workers subsumes Pages; migration is not a lift-and-shift
-9. **[[concepts/networking/first-party-tagging-edge-gateway]]** ⭐⭐⭐ (3h)
+9. **[[first-party-tagging-edge-gateway]]** ⭐⭐⭐ (3h)
    - **Why now**: it's the exact feature the incident broke
    - **You'll learn**: first-party tagging via an edge rewrite, and its fragility
 
@@ -83,19 +83,19 @@ Understand how Cloudflare routes a request through its products (DNS → rules �
 
 **Goal**: Make the fleet migration safe and reproducible.
 
-10. **[[concepts/terraform/terraform-ignore-changes-partial-ownership]]** ⭐⭐ (6h)
+10. **[[terraform-ignore-changes-partial-ownership]]** ⭐⭐ (6h)
     - **Why now**: owning a resource partially when a pipeline owns part of it
     - **You'll learn**: `ignore_changes` as an ownership contract, not drift-hiding
-11. **[[concepts/terraform/terraform-reconcile-manual-drift]]** ⭐⭐⭐⭐ (8h)
+11. **[[terraform-reconcile-manual-drift]]** ⭐⭐⭐⭐ (8h)
     - **Why now**: how to align IaC after a manual cutover
     - **You'll learn**: edit code → plan/apply/push → re-apply verify empty
-12. **[[concepts/terramate/terramate]]** ⭐⭐⭐ (5h)
+12. **[[terramate]]** ⭐⭐⭐ (5h)
     - **Why now**: orchestrating many stacks in a fleet
     - **You'll learn**: stacks, code-gen, change detection, run order
-13. **[[concepts/deployment/deployment-strategies]]** ⭐⭐ (4h)
+13. **[[deployment-strategies]]** ⭐⭐ (4h)
     - **Why now**: choosing how much traffic to expose at once
     - **You'll learn**: big-bang / rolling / blue-green / canary
-14. **[[concepts/ci-cd/ci-cd-basics]]** ⭐⭐ (5h)
+14. **[[ci-cd-basics]]** ⭐⭐ (5h)
     - **Why now**: the new platform ships through CI
     - **You'll learn**: build → test → gate → deploy, and why gates must block
 15. **[[safe-production-changes]]** (guide)
@@ -119,7 +119,7 @@ Understand how Cloudflare routes a request through its products (DNS → rules �
 ```yaml
 Total estimated time: ~88h
 Difficulty: ⭐⭐⭐⭐ (4/5)
-Prerequisites: [[concepts/networking/networking-fundamentals]], [[concepts/terraform/terraform-fundamentals]]
+Prerequisites: [[networking-fundamentals]], [[dns-resolution-and-domain-ownership]], [[terraform-fundamentals]]
 ```
 
 ---
@@ -127,8 +127,8 @@ Prerequisites: [[concepts/networking/networking-fundamentals]], [[concepts/terra
 ## 🔄 Next Steps
 
 After this path, related directions:
-- **[[MOCs/MOC-Infrastructure-as-Code]]**: deeper Terraform + Ansible patterns
-- **[[MOCs/MOC-Cloud-AWS]]**: the region-first side of the same cloud picture
+- **[[MOC-Infrastructure-as-Code]]**: deeper Terraform + Ansible patterns
+- **[[MOC-Cloud-AWS]]**: the region-first side of the same cloud picture
 
 ---
 
@@ -140,10 +140,10 @@ After this path, related directions:
 3. **Reconcile = empty plan**: TF and reality agree only when a second `apply` reports no changes.
 
 **Common pitfalls**:
-- Custom Domain on a hostname that still needs an Origin Rule → the rule silently no-ops. → [[troubleshooting/cloudflare/cloudflare-worker-shadows-origin-rule]]
+- Custom Domain on a hostname that still needs an Origin Rule → the rule silently no-ops. → [[cloudflare-worker-shadows-origin-rule]]
 - No pre-written, rehearsed rollback → a "safe" cutover isn't safe.
 
-**Cheatsheet**: [[cheatsheets/cloudflare/cloudflare-api-cheatsheet]]
+**Cheatsheet**: [[cloudflare-api-cheatsheet]]
 
 ---
 
