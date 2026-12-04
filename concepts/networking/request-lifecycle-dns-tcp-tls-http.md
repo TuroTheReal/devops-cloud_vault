@@ -31,7 +31,7 @@ Opening `https://suiton.app/cart` = 4 steps in order: **DNS** (find the IP), **T
 
 ### ✅ Good for
 1. **Debugging "the site doesn't load"**: find which step fails (no IP? port closed? certificate error? HTTP 5xx?).
-2. **Knowing what's private**: what the ISP / café Wi-Fi can and can't see.
+2. **Knowing what's private**: what the ISP (Internet Service Provider: Orange, Free, SFR...) / café Wi-Fi can and can't see.
 
 ### ❌ Bad for
 - **Who owns the domain / where the DNS lives** → [[dns-resolution-and-domain-ownership]]

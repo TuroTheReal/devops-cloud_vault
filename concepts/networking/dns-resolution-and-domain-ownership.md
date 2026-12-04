@@ -66,7 +66,7 @@ Switching DNS host to get its features (e.g. Cloudflare protection) = change the
 ### 2. Resolution: who asks whom
 
 **My understanding**:
-My machine asks **one** question to the **recursive resolver** (my ISP's, or `1.1.1.1`): "give me the IP of `suiton.app`". The resolver then does the walk itself, one server at a time:
+My machine asks **one** question to the **recursive resolver** (my ISP's, i.e. my internet provider, or `1.1.1.1`): "give me the IP of `suiton.app`". The resolver then does the walk itself, one server at a time:
 
 1. Asks a **root server** → "not me, for `.app` go ask these registry servers" (a referral).
 2. Asks the **TLD registry** → "not me, for `suiton.app` go ask these NS".
