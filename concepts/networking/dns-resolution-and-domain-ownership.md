@@ -153,7 +153,7 @@ api.suiton.app   CNAME  suiton.app       # other name, same target: allowed
   - **One CNAME per name, and nothing else on that name** (no A, no MX): it's either "go elsewhere" or "here's my info", never both. That's why the apex can't be a CNAME: it must carry `NS`.
   - **Many names can point to the same target.**
 - **Why CNAME if everything lands on the same IP?**
-  - The server still knows which name was asked (SNI / `Host`) and routes it, like `host:` rules in [[k8s-ingress]]: same building, different shops.
+  - The server still knows which name was asked (SNI / `Host`) and routes it (reverse proxy, e.g. Nginx `server_name`): same building, different shops.
   - Server changes IP → edit **one** A, every CNAME follows.
   - Point to a service whose IP I don't control (`www CNAME suiton.netlify.app`): they keep their A up to date.
 
