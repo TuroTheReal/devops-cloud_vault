@@ -23,7 +23,7 @@ time-to-learn: 3h
 
 Opening `https://suiton.app/cart` = 4 steps in order: **DNS** (find the IP), **TCP** (open a connection), **TLS** (agree on a secret key), **HTTP** (ask for the page). Encryption starts **in the middle of TLS**, once the key is agreed. Before that, the domain name is visible; after, the page, cookies and content are not.
 
-**Analogy**: DNS = **find the address**, TCP = **knock on the door**, TLS = **close the door and agree on a secret language**, HTTP = **place the order**. You still say the shop's name out loud on the doorstep (SNI), everything after is whispered.
+**Analogy**: sending a **letter**. DNS = **look up the address**, TCP = **check someone receives mail there**, TLS = **seal the envelope**, HTTP = **the letter inside**. The envelope still shows the building address (IP) and the recipient's name (SNI): one building, many recipients. Nobody can read the letter.
 
 ---
 
@@ -44,14 +44,31 @@ Opening `https://suiton.app/cart` = 4 steps in order: **DNS** (find the IP), **T
 
 **My understanding**:
 
-```text
-① DNS   "IP of suiton.app?"            UDP 53    clear (unless DoH / DoT)
-② TCP   SYN → SYN-ACK → ACK            port 443  clear (IP + port, needed to route)
-③ TLS   ClientHello + SNI "suiton.app" port 443  clear
-        ServerHello + key exchange     ──────── ★ encryption starts here
-        server certificate                       encrypted (TLS 1.3)
-④ HTTP  GET /cart, Host, cookies, body           encrypted
+```mermaid
+sequenceDiagram
+    participant B as Browser
+    participant D as Resolver
+    participant S as Server 1.2.3.4
+    rect rgba(127, 127, 127, 0.15)
+    Note over B,S: in clear, an observer sees this
+    B->>D: ① DNS (UDP 53) IP of suiton.app ?
+    D-->>B: 1.2.3.4
+    B->>S: ② TCP SYN (port 443)
+    S-->>B: SYN-ACK
+    B->>S: ACK
+    B->>S: ③ TLS ClientHello + SNI suiton.app
+    S-->>B: ServerHello + key exchange
+    end
+    Note over B,S: ★ encryption starts here
+    rect rgba(46, 160, 67, 0.15)
+    Note over B,S: encrypted, an observer sees nothing
+    S-->>B: certificate (encrypted in TLS 1.3)
+    B->>S: ④ HTTP GET /cart + Host + cookies
+    S-->>B: 200 OK + page
+    end
 ```
+
+DNS is in clear unless DoH / DoT. IP and port stay visible: they're needed to route the packets.
 
 **Why important**:
 Each step fails differently: no IP = DNS, timeout = TCP (firewall, port), certificate error = TLS, 404/502/503 = HTTP.

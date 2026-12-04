@@ -73,31 +73,27 @@ My machine asks **one** question to the **recursive resolver** (my ISP's, or `1.
 3. Asks the **DNS host** (authoritative) → "yes, it's `1.2.3.4`".
 4. The resolver gives the answer back to me, and my browser connects **directly** to the site host.
 
-`──►` = question, `◄──` = answer, always back to the resolver:
+Numbers = the steps below, solid arrow = question, dashed arrow = answer (always back to the resolver):
 
-```text
- My machine          Resolver               Root (.)            .app registry        DNS host
- (browser)           (ISP / 1.1.1.1)        a..m.root-servers   (Google Registry)    (my sign, e.g. NS1)
-     │                    │                      │                    │                    │
- ①   │── suiton.app ? ──►│                      │                    │                    │
-     │                    │                      │                    │                    │
- ②   │                    │── suiton.app ? ─────►│                    │                    │
- ③   │                    │◄── "not me, for ─────│                    │                    │
-     │                    │    .app go ask        │                    │                    │
-     │                    │    Google Registry"   │                    │                    │
-     │                    │                      │                    │                    │
- ④   │                    │── suiton.app ? ──────────────────────────►│                    │
- ⑤   │                    │◄── "not me, go ask NS1" ──────────────────│                    │
-     │                    │                      │                    │                    │
- ⑥   │                    │── suiton.app ? ───────────────────────────────────────────────►│
- ⑦   │                    │◄── "A = 1.2.3.4 (TTL 120s)" ───────────────────────────────────│
-     │                    │                      │                    │                    │
-     │              [cache: .app→Google 48h, suiton.app→NS1 3h, IP 120s]                   │
-     │                    │                      │                    │                    │
- ⑧   │◄── 1.2.3.4 ────────│                      │                    │                    │
-     │
- ⑨   │════════ direct HTTPS connection ════════►  Site host (1.2.3.4, e.g. Hetzner)
-         (no DNS server in the loop anymore)
+```mermaid
+sequenceDiagram
+    autonumber
+    participant M as My machine
+    participant R as Resolver (ISP / 1.1.1.1)
+    participant Root as Root servers (.)
+    participant TLD as .app registry
+    participant NS as DNS host (my sign)
+    participant S as Site host
+    M->>R: suiton.app ?
+    R->>Root: suiton.app ?
+    Root-->>R: not me, for .app ask Google Registry
+    R->>TLD: suiton.app ?
+    TLD-->>R: not me, ask NS1
+    R->>NS: suiton.app ?
+    NS-->>R: A = 1.2.3.4 (TTL 120s)
+    Note over R: cache .app 48h, NS1 3h, IP 120s
+    R-->>M: 1.2.3.4
+    M->>S: direct HTTPS connection, no DNS server anymore
 ```
 
 - ③ ⑤ ⑦ come back to the resolver, never to the previous step: the servers never talk to each other.
