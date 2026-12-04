@@ -5,7 +5,7 @@ tags:
   - incident-response
   - index
 created: 2026-12-02
-updated: 2026-12-03
+updated: 2026-12-04
 ---
 
 # Kubernetes Troubleshooting - Start Here
@@ -16,6 +16,10 @@ updated: 2026-12-03
 **Related**: [[MOC-Kubernetes-Fundamentals]] · [[kubectl-commands]]
 
 ---
+
+## 0. Monitoring first (if any)
+
+Alerts, dashboards, centralized logs (logs of killed pods survive there, `--previous` only keeps the last one). Since when? What scope? What changed just before? See [[TROUBLESHOOTING]] step 0bis and [[MOC-Monitoring-Observability]].
 
 ## 1. What changed, and when?
 
