@@ -119,7 +119,7 @@ kubectl get pods -o wide --show-labels
 Encountered: 1 time (Game Day)
 Last occurrence: 2026-12-03
 Typical fix time: 30min
-Projects affected: Kubernetes-GitOps_platform (P2, Game Day #3)
+Projects affected: kubernetes-gitops-lab (P2, Game Day #3)
 ```
 
 ---

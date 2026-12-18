@@ -17,7 +17,7 @@ status: completed
 
 **Technologies**: Vagrant, VirtualBox, K3s, K3d, Traefik, Argo CD, GitLab (self-hosted in K8s)
 **Goal**: Build Kubernetes clusters from scratch and deliver an app by GitOps (42 project).
-**Repo**: [github.com/TuroTheReal/Kubernetes-GitOps_platform](https://github.com/TuroTheReal/Kubernetes-GitOps_platform) · app repo: [artberna-Kubernetes-GitOps_platform](https://github.com/TuroTheReal/artberna-Kubernetes-GitOps_platform)
+**Repo**: [github.com/TuroTheReal/kubernetes-gitops-lab](https://github.com/TuroTheReal/kubernetes-gitops-lab) · app repo: [kubernetes-gitops-lab-config](https://github.com/TuroTheReal/kubernetes-gitops-lab-config) (renamed on 2026-12-18 from `Kubernetes-GitOps_platform` / `artberna-Kubernetes-GitOps_platform`; folders P1, P2, P3, bonus are now `01-k3s-multinode`, `02-ingress-routing`, `03-argocd-gitops`, `04-selfhosted-gitlab`)
 
 ---
 
@@ -29,9 +29,9 @@ Learn Kubernetes beyond Docker Swarm: a K3s cluster on VMs, several apps behind 
 ### Architecture
 
 ```
-P1  PC ── VirtualBox ── artbernaS (K3s server, .56.110) + artbernaSW (K3s agent, .56.111)
-P2  PC ── VirtualBox ── artbernaS: Traefik Ingress ── app1.com / app2.com (3 replicas) / default app3
-P3  PC ── Vagrant VM "IoT" (.57.10) ── k3d cluster "iot" (-p 8888)
+P1  PC ── VirtualBox ── k3s-server (K3s server, .56.110) + k3s-agent (K3s agent, .56.111)
+P2  PC ── VirtualBox ── k3s-server: Traefik Ingress ── app1.com / app2.com (3 replicas) / default app3
+P3  PC ── Vagrant VM "gitops-lab" (.57.10) ── k3d cluster "gitops-lab" (-p 8888)
                                          ├── ns argocd: Argo CD ──pull── GitHub app repo
                                          └── ns dev: app (wil42/playground v1 → v2)
 Bonus  same + ns gitlab: GitLab CE (PVC, Recreate, Ingress gitlab.192.168.57.10.nip.io)
@@ -107,7 +107,7 @@ Bonus  same + ns gitlab: GitLab CE (PVC, Recreate, Ingress gitlab.192.168.57.10.
 ## 🔧 Reusable Assets
 
 **Scripts**:
-- `p3/scripts/install.sh`: idempotent install (docker, kubectl, k3d, cluster, namespaces, Argo CD server-side, wait, Application, password)
+- `03-argocd-gitops/scripts/install.sh`: idempotent install (docker, kubectl, k3d, cluster, namespaces, Argo CD server-side, wait, Application, password)
 - `vmsetup/`: one Vagrant host VM + `clean.sh` for ghost VMs
 
 **Updated**: [[kubectl-commands]]
